@@ -70,7 +70,6 @@ export type Course = {
 export const courses: Course[] = [
   {
     slug: "where-should-canadian-dentists-invest-2027",
-    unlisted: true,
     title: "Where and How Should Canadian Dentists Invest in 2027?",
     navLabel: "Financial Masterclass 2027",
     subtitle: "Financial, Tax & Legal Strategies for Long-Term Success — Build Smart. Earn More. Keep More.",
