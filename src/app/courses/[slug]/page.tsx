@@ -197,6 +197,10 @@ export default async function CourseDetailPage({ params, searchParams }: Props) 
       {/* ── Body ── */}
       <div className="max-w-7xl mx-auto px-4 py-12 grid lg:grid-cols-[1fr_360px] gap-10">
         <div>
+          {course.bodyHtml ? (
+            <div id="curriculum" className="article-body mb-12 scroll-mt-24" dangerouslySetInnerHTML={{ __html: course.bodyHtml }} />
+          ) : (
+          <>
           {/* About */}
           <section className="mb-12">
             <h2 className="font-heading text-2xl font-bold text-[#0f2150] mb-4">About This Course</h2>
@@ -315,6 +319,9 @@ export default async function CourseDetailPage({ params, searchParams }: Props) 
               </div>
             </div>
           </section>
+
+          </>
+          )}
 
           <Link href="/courses" className="inline-flex items-center gap-2 text-sm font-medium text-[#1b3a8a] hover:text-[#0f2150] transition-colors">
             <ChevronLeft className="h-4 w-4" />
