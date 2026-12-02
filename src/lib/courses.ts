@@ -34,6 +34,11 @@ export type Course = {
    */
   unlisted?: boolean;
   description: string;
+  /**
+   * Optional full page content (HTML). When set, the course page shows this
+   * instead of the generated About / Audience / Outcomes / Roadmap / Instructor sections.
+   */
+  bodyHtml?: string;
   highlights?: string[];
   schedule?: { day: string; topic: string }[];
   priceOptions?: { label: string; price: number; originalPrice?: number }[];
@@ -66,11 +71,11 @@ export const courses: Course[] = [
     unlisted: true,
     title: "Where and How Should Canadian Dentists Invest in 2027?",
     navLabel: "Financial Masterclass 2027",
-    subtitle: "Financial, Tax & Legal Strategies for Long-Term Success. Build Smart. Earn More. Keep More.",
+    subtitle: "Financial, Tax & Legal Strategies for Long-Term Success — Build Smart. Earn More. Keep More.",
     instructor: "Fahimeh Sarvestani, Hesam Khasseh, Azadeh Zahiri, Keivan Moghtaderizadeh & Vahid Yeganeh",
     price: null,
     date: "Friday, January 15, 2027",
-    time: "3:00 PM – 6:00 PM (ET)",
+    time: "3:00 PM – 6:00 PM",
     duration: "3 hours",
     location: "ConfiDentist Conference Hall, 265 Rimrock Road, Unit 204, North York, ON, Canada",
     mapUrl:
@@ -84,6 +89,76 @@ export const courses: Course[] = [
       "Financial professionals: Fahimeh Sarvestani and Hesam Khasseh (Experior Financial Group). Accounting & tax professionals: Azadeh Zahiri and Keivan Moghtaderizadeh. Legal professional: Vahid Yeganeh, Lawyer.",
     description:
       "Clinical excellence is only one part of a successful dental career. This multidisciplinary masterclass brings together financial, accounting and legal professionals to help Canadian dentists make informed decisions about their practice, income and long-term wealth. Explore corporate investment opportunities, practice profitability, tax-efficient planning, financing and the legal relationships that support sustainable business growth.\n\nBeyond the course: participants interested in further financial guidance will have the opportunity to connect with financial professionals for personalized consultations tailored to their individual needs, investment objectives and business growth plans.\n\nThe course is delivered in English, in person. Organized by CANADENT and sponsored by Experior Financial Group Inc. The registration fee will be announced soon.\n\nThis course is intended for educational purposes and does not constitute individualized financial, investment, tax or legal advice.",
+    bodyHtml: `
+<h2>Course Overview</h2>
+<p>Clinical excellence is only one part of a successful dental career. This multidisciplinary masterclass brings together financial, accounting and legal professionals to help Canadian dentists make informed decisions about their practice, income and long-term wealth. Explore corporate investment opportunities, practice profitability, tax-efficient planning, financing and the legal relationships that support sustainable business growth.</p>
+<h2>Course Details</h2>
+<p><strong>Date: </strong>Friday, January 15, 2027</p>
+<p><strong>Time: </strong>3:00 PM – 6:00 PM (ET)</p>
+<p><strong>Duration: </strong>3 hours</p>
+<p><strong>CE credits: 2</strong></p>
+<p><strong>Format: </strong>In person</p>
+<p><strong>Venue: </strong>ConfiDentist Conference Hall</p>
+<p><strong>Address: </strong>265 Rimrock Road, Unit 204, North York, ON, Canada</p>
+<p><strong>Language: </strong>English</p>
+<p><strong>Registration fee: </strong>To be announced</p>
+<p><strong>Organizer: </strong>CANADENT</p>
+<p><strong>Sponsor: </strong>Experior Financial Group Inc.</p>
+<h2>Who Should Attend?</h2>
+<ul>
+  <li>Licensed and incorporated dentists practicing in Canada</li>
+  <li>Associate dentists planning to establish their own practice</li>
+  <li>Practice owners seeking greater profitability or considering acquisition or expansion</li>
+  <li>Dentists seeking long-term wealth and financial independence</li>
+</ul>
+<h2>Course Outline</h2>
+<h3>01 | Build Smart: The Right Financial Structure</h3>
+<p>Establish a sound financial and legal foundation for your dental career and practice.</p>
+<ul>
+  <li>Explore investment opportunities through a dental corporation and the use of retained corporate earnings.</li>
+  <li>Evaluate personal and corporate investment opportunities in relation to financial goals.</li>
+  <li>Understand financing options for practice acquisition and expansion, including the risks associated with growth.</li>
+  <li>Legal considerations for co-owners: bringing in a new partner, agreeing on major decisions, and planning for disagreements or a buyout.</li>
+</ul>
+<h3>02 | Earn More: Maximize Your Practice Profitability</h3>
+<p>Improve business performance while managing the professional relationships that support a successful practice.</p>
+<ul>
+  <li>Identify opportunities to improve overall business profitability and cash flow.</li>
+  <li>Evaluate the financial implications of practice acquisition and expansion.</li>
+  <li>Relationships with your team: establish clear employment and associate agreements, address performance concerns, and manage departures.</li>
+  <li>Relationships with your patients: obtain and document informed consent, maintain clinical records, and respond to civil claims and complaints to the Royal College of Dental Surgeons of Ontario (RCDSO).</li>
+</ul>
+<h3>03 | Keep More: Smart Tax Strategies &amp; Cost Optimization</h3>
+<p>Explore ways to manage expenses, protect income and support long-term financial goals.</p>
+<ul>
+  <li>Understand the financial implications of business expenses and explore tax-efficient financial strategies.</li>
+  <li>Identify opportunities to optimize operational costs.</li>
+  <li>Explore effective business debt and loan management strategies.</li>
+  <li>Develop personal and corporate wealth-building strategies and improve long-term financial planning.</li>
+</ul>
+<h2>Learning Objectives</h2>
+<p>By the end of the course, participants will be better equipped to:</p>
+<ul>
+  <li>Identify relevant personal and corporate investment opportunities.</li>
+  <li>Make informed financial decisions and evaluate financing and growth risks.</li>
+  <li>Identify opportunities to improve practice profitability, cash flow and operational costs.</li>
+  <li>Recognize tax-efficient planning considerations and manage financial commitments more effectively.</li>
+  <li>Recognize key legal considerations involving employees, associates, patients and co-owners.</li>
+  <li>Develop a clearer financial strategy for 2027 and beyond.</li>
+</ul>
+<h2>Meet Your Speakers</h2>
+<h3>Financial Professionals</h3>
+<p>Fahimeh Sarvestani  |  Experior Financial Group<br />Hesam Khasseh  |  Experior Financial Group</p>
+<h3>Accounting &amp; Tax Professionals</h3>
+<p>Azadeh Zahiri<br />Keivan Moghtaderizadeh</p>
+<h3>Legal Professional</h3>
+<p>Vahid Yeganeh  |  Lawyer</p>
+<h2>Beyond the Course</h2>
+<p>Participants interested in further financial guidance will have the opportunity to connect with financial professionals for personalized consultations tailored to their individual needs, investment objectives and business growth plans.</p>
+<h2>Our Sponsor</h2>
+<p>Experior Financial Group Inc.</p>
+<p>This course is intended for educational purposes and does not constitute individualized financial, investment, tax or legal advice.</p>
+`,
     outcomeIntro:
       "By the end of the course, participants will be better equipped to:",
     highlights: [
