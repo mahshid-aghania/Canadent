@@ -20,6 +20,8 @@ export type Course = {
   format?: string;
   image?: string;
   posterImage?: string;
+  /** Show the hero poster (image) much larger on the course page. */
+  largePoster?: boolean;
   instructorPhoto?: string;
   /**
    * External registration URL. When set, the course is registered off-site
@@ -87,6 +89,7 @@ export const courses: Course[] = [
     category: "Practice Management",
     format: "In Person",
     image: "/course-financial-masterclass-2027.png",
+    largePoster: true,
     instructorTitle: "Financial, Accounting, Tax & Legal Professionals",
     instructorBio:
       "Financial professionals: Fahimeh Sarvestani and Hesam Khasseh (Experior Financial Group). Accounting & tax professionals: Azadeh Zahiri and Keivan Moghtaderizadeh. Legal professional: Vahid Yeganeh, Lawyer.",
