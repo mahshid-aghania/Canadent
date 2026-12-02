@@ -73,14 +73,16 @@ export const courses: Course[] = [
     navLabel: "Financial Masterclass 2027",
     subtitle: "Financial, Tax & Legal Strategies for Long-Term Success — Build Smart. Earn More. Keep More.",
     instructor: "Fahimeh Sarvestani, Hesam Khasseh, Azadeh Zahiri, Keivan Moghtaderizadeh & Vahid Yeganeh",
-    price: null,
-    date: "Friday, January 15, 2027",
-    time: "3:00 PM – 6:00 PM",
+    price: 49,
+    originalPrice: 99,
+    priceOptions: [{ label: "In-Person Attendance", price: 49, originalPrice: 99 }],
+    date: "Sunday, January 17, 2027",
+    time: "11:00 AM – 2:00 PM",
     duration: "3 hours",
     location: "ConfiDentist Conference Hall, 265 Rimrock Road, Unit 204, North York, ON, Canada",
     mapUrl:
       "https://www.google.com/maps/search/?api=1&query=265+Rimrock+Road+Unit+204+North+York+ON",
-    ceCredits: "2 CE Credits",
+    ceCredits: "3 CE Credits",
     status: "upcoming",
     category: "Practice Management",
     format: "In Person",
@@ -88,20 +90,20 @@ export const courses: Course[] = [
     instructorBio:
       "Financial professionals: Fahimeh Sarvestani and Hesam Khasseh (Experior Financial Group). Accounting & tax professionals: Azadeh Zahiri and Keivan Moghtaderizadeh. Legal professional: Vahid Yeganeh, Lawyer.",
     description:
-      "Clinical excellence is only one part of a successful dental career. This multidisciplinary masterclass brings together financial, accounting and legal professionals to help Canadian dentists make informed decisions about their practice, income and long-term wealth. Explore corporate investment opportunities, practice profitability, tax-efficient planning, financing and the legal relationships that support sustainable business growth.\n\nBeyond the course: participants interested in further financial guidance will have the opportunity to connect with financial professionals for personalized consultations tailored to their individual needs, investment objectives and business growth plans.\n\nThe course is delivered in English, in person. Organized by CANADENT and sponsored by Experior Financial Group Inc. The registration fee will be announced soon.\n\nThis course is intended for educational purposes and does not constitute individualized financial, investment, tax or legal advice.",
+      "Clinical excellence is only one part of a successful dental career. This multidisciplinary masterclass brings together financial, accounting and legal professionals to help Canadian dentists make informed decisions about their practice, income and long-term wealth. Explore corporate investment opportunities, practice profitability, tax-efficient planning, financing and the legal relationships that support sustainable business growth.\n\nBeyond the course: participants interested in further financial guidance will have the opportunity to connect with financial professionals for personalized consultations tailored to their individual needs, investment objectives and business growth plans.\n\nThe course is delivered in English, in person. Organized by CANADENT and sponsored by Experior Financial Group Inc.\n\nThis course is intended for educational purposes and does not constitute individualized financial, investment, tax or legal advice.",
     bodyHtml: `
 <h2>Course Overview</h2>
 <p>Clinical excellence is only one part of a successful dental career. This multidisciplinary masterclass brings together financial, accounting and legal professionals to help Canadian dentists make informed decisions about their practice, income and long-term wealth. Explore corporate investment opportunities, practice profitability, tax-efficient planning, financing and the legal relationships that support sustainable business growth.</p>
 <h2>Course Details</h2>
-<p><strong>Date: </strong>Friday, January 15, 2027</p>
-<p><strong>Time: </strong>3:00 PM – 6:00 PM (ET)</p>
+<p><strong>Date: </strong>Sunday, January 17, 2027</p>
+<p><strong>Time: </strong>11:00 AM – 2:00 PM (ET)</p>
 <p><strong>Duration: </strong>3 hours</p>
-<p><strong>CE credits: 2</strong></p>
+<p><strong>CE credits: </strong>3</p>
 <p><strong>Format: </strong>In person</p>
 <p><strong>Venue: </strong>ConfiDentist Conference Hall</p>
 <p><strong>Address: </strong>265 Rimrock Road, Unit 204, North York, ON, Canada</p>
 <p><strong>Language: </strong>English</p>
-<p><strong>Registration fee: </strong>To be announced</p>
+<p><strong>Registration fee: </strong><s>$99</s> $49</p>
 <p><strong>Organizer: </strong>CANADENT</p>
 <p><strong>Sponsor: </strong>Experior Financial Group Inc.</p>
 <h2>Who Should Attend?</h2>
@@ -193,8 +195,8 @@ export const courses: Course[] = [
       },
     ],
     calendar: {
-      startUtc: "2027-01-15T20:00:00Z",
-      endUtc: "2027-01-15T23:00:00Z",
+      startUtc: "2027-01-17T16:00:00Z",
+      endUtc: "2027-01-17T19:00:00Z",
       timezone: "America/Toronto",
     },
   },
