@@ -107,8 +107,6 @@ export const courses: Course[] = [
 <p><strong>Address: </strong>265 Rimrock Road, Unit 204, North York, ON, Canada</p>
 <p><strong>Language: </strong>English</p>
 <p><strong>Registration fee: </strong><s>$99</s> $49</p>
-<p><strong>Organizer: </strong>CANADENT</p>
-<p><strong>Sponsor: </strong>Experior Financial Group Inc.</p>
 <h2>Who Should Attend?</h2>
 <ul>
   <li>Licensed and incorporated dentists practicing in Canada</li>
@@ -160,9 +158,6 @@ export const courses: Course[] = [
 <p>Vahid Yeganeh  |  Lawyer</p>
 <h2>Beyond the Course</h2>
 <p>Participants interested in further financial guidance will have the opportunity to connect with financial professionals for personalized consultations tailored to their individual needs, investment objectives and business growth plans.</p>
-<h2>Our Sponsor</h2>
-<p>Experior Financial Group Inc.</p>
-<p>This course is intended for educational purposes and does not constitute individualized financial, investment, tax or legal advice.</p>
 `,
     outcomeIntro:
       "By the end of the course, participants will be better equipped to:",
