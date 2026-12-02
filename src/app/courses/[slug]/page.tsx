@@ -86,7 +86,7 @@ export default async function CourseDetailPage({ params, searchParams }: Props) 
       {/* ── Hero ── */}
       <section className="px-4 pt-14 pb-12" style={{ background: "linear-gradient(135deg, #0f2150, #1b3a8a)" }}>
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px] gap-10 lg:gap-16 items-center">
+          <div className={`grid grid-cols-1 ${course.largePoster ? "lg:grid-cols-[1fr_500px] xl:grid-cols-[1fr_560px]" : "lg:grid-cols-[1fr_260px]"} gap-10 lg:gap-16 items-center`}>
             <div>
               <nav className="text-sm text-white/50 mb-6 flex items-center gap-1.5">
                 <Link href="/" className="hover:text-[#c9a84c] transition-colors">Home</Link>
@@ -157,7 +157,7 @@ export default async function CourseDetailPage({ params, searchParams }: Props) 
             </div>
 
             {course.image && (
-              <div className="w-full max-w-[260px] mx-auto lg:mx-0 lg:w-[260px] shrink-0">
+              <div className={`w-full mx-auto lg:mx-0 shrink-0 ${course.largePoster ? "max-w-[560px] lg:w-[500px] xl:w-[560px]" : "max-w-[260px] lg:w-[260px]"}`}>
                 {course.externalUrl ? (
                   <a
                     href={course.externalUrl}
@@ -167,11 +167,11 @@ export default async function CourseDetailPage({ params, searchParams }: Props) 
                     className="block relative w-full rounded-2xl overflow-hidden transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2"
                     style={{ paddingBottom: "125%", background: "#0f2150", boxShadow: "0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,168,76,0.25)" }}
                   >
-                    <Image src={course.image} alt={`${course.title} course poster`} fill priority className="object-contain z-10" sizes="(max-width: 1024px) 260px, 260px" />
+                    <Image src={course.image} alt={`${course.title} course poster`} fill priority className="object-contain z-10" sizes={course.largePoster ? "(max-width: 1024px) 100vw, 560px" : "(max-width: 1024px) 260px, 260px"} />
                   </a>
                 ) : (
                   <div className="relative w-full rounded-2xl overflow-hidden" style={{ paddingBottom: "125%", background: "#0f2150", boxShadow: "0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,168,76,0.25)" }}>
-                    <Image src={course.image} alt={`${course.title} course poster`} fill priority className="object-contain z-10" sizes="(max-width: 1024px) 260px, 260px" />
+                    <Image src={course.image} alt={`${course.title} course poster`} fill priority className="object-contain z-10" sizes={course.largePoster ? "(max-width: 1024px) 100vw, 560px" : "(max-width: 1024px) 260px, 260px"} />
                   </div>
                 )}
               </div>
