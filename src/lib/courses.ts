@@ -86,6 +86,7 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Practice Management",
     format: "In Person",
+    image: "/course-financial-masterclass-2027.png",
     instructorTitle: "Financial, Accounting, Tax & Legal Professionals",
     instructorBio:
       "Financial professionals: Fahimeh Sarvestani and Hesam Khasseh (Experior Financial Group). Accounting & tax professionals: Azadeh Zahiri and Keivan Moghtaderizadeh. Legal professional: Vahid Yeganeh, Lawyer.",
