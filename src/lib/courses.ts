@@ -69,10 +69,10 @@ export type Course = {
 
 export const courses: Course[] = [
   {
-    slug: "preventing-burnout-in-dentistry",
-    unlisted: true,
-    title: "Preventing Burnout in Dentistry",
-    subtitle: "Why It Happens, How to Spot It Early, and What You Can Do About It",
+    slug: "the-mindful-dental-leader",
+    title: "The Mindful Dental Leader",
+    navLabel: "The Mindful Dental Leader",
+    subtitle: "Practical strategies to protect your team, your energy, and your practice",
     instructor: "Dr. Mahrukh Khwaja",
     price: 99,
     originalPrice: 200,
@@ -81,10 +81,11 @@ export const courses: Course[] = [
     time: "11:00 AM – 12:30 PM",
     duration: "90 minutes",
     location: "Live online webinar via Zoom",
+    ceCredits: "2 CE Credits",
     status: "upcoming",
     category: "Practice Management",
     format: "Live Online Webinar",
-    image: "/course-preventing-burnout-2027.jpg",
+    image: "/course-mindful-dental-leader-2027.jpg",
     largePoster: true,
     description:
       "Whether you own a practice or work as an associate, the clinical and emotional demands of dentistry can make it hard to switch off at the end of the day. Dr. Mahrukh Khwaja draws on positive psychology, neuroscience, and mindfulness to help you recognize early signs of burnout, manage daily pressures, and support your dental team. You’ll learn brief mindfulness and self-compassion practices to use between patients, after a difficult appointment, or as you transition home.",
@@ -332,6 +333,7 @@ export const courses: Course[] = [
   },
   {
     slug: "botulinum-neurotoxin-for-dentists",
+    unlisted: true,
     title: "Botulinum Neurotoxin for Dentists",
     subtitle:
       "Learn when toxin belongs in the treatment of bruxism, masticatory muscle pain and TMD, when it doesn't, and how to deliver it safely.",
