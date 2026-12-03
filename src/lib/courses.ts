@@ -69,6 +69,59 @@ export type Course = {
 
 export const courses: Course[] = [
   {
+    slug: "preventing-burnout-in-dentistry",
+    unlisted: true,
+    title: "Preventing Burnout in Dentistry",
+    subtitle: "Why It Happens, How to Spot It Early, and What You Can Do About It",
+    instructor: "Dr. Mahrukh Khwaja",
+    price: 49,
+    originalPrice: 99,
+    priceOptions: [{ label: "Online Attendance", price: 49, originalPrice: 99 }],
+    date: "Sunday, February 21, 2027",
+    time: "11:00 AM – 12:30 PM",
+    duration: "90 minutes",
+    location: "Live online webinar via Zoom",
+    status: "upcoming",
+    category: "Practice Management",
+    format: "Live Online Webinar",
+    description:
+      "Whether you own a practice or work as an associate, the clinical and emotional demands of dentistry can make it hard to switch off at the end of the day. Dr. Mahrukh Khwaja draws on positive psychology, neuroscience, and mindfulness to help you recognize early signs of burnout, manage daily pressures, and support your dental team. You’ll learn brief mindfulness and self-compassion practices to use between patients, after a difficult appointment, or as you transition home.",
+    bodyHtml: `
+<p>Live CANADENT webinar with Dr. Mahrukh Khwaja</p>
+<h2>Course Overview</h2>
+<p>Whether you own a practice or work as an associate, the clinical and emotional demands of dentistry can make it hard to switch off at the end of the day. Dr. Mahrukh Khwaja draws on positive psychology, neuroscience, and mindfulness to help you recognize early signs of burnout, manage daily pressures, and support your dental team. You’ll learn brief mindfulness and self-compassion practices to use between patients, after a difficult appointment, or as you transition home.</p>
+<h2>Course Details</h2>
+<p><strong>Date</strong></p>
+<p>Sunday, February 21, 2027</p>
+<p><strong>Time</strong></p>
+<p>11:00 AM–12:30 PM ET (90 minutes)</p>
+<p><strong>Format</strong></p>
+<p>Live online webinar via Zoom</p>
+<p><strong>Early-bird registration</strong></p>
+<p>CAD $49</p>
+<p><strong>Regular registration</strong></p>
+<p>CAD $99</p>
+<p><strong>Who should attend</strong></p>
+<p>Practice owners, associate dentists, and dental team members</p>
+<h2>Learning Objectives</h2>
+<ul>
+  <li>Explain the mental health continuum and use it to reflect on your own well-being.</li>
+  <li>Recognize early signs of burnout in yourself and your colleagues.</li>
+  <li>Identify protective factors that help build resilience in dental practice.</li>
+  <li>Apply brief mindfulness and self-compassion exercises during and after work.</li>
+  <li>Choose practical ways to support colleagues and build a healthier workplace culture.</li>
+</ul>
+<h2>Meet Your Instructor</h2>
+<p><strong>Dr. Mahrukh Khwaja</strong> is a dentist, positive psychologist, accredited mindfulness teacher, and founder of Mind Ninja. She draws on her clinical experience to develop well-being training for dental professionals and has delivered programs for King’s College London and the British Dental Association. She created the <em>Mind Flossing Toolkit</em> and wrote <em>Resilience and Well-being for Dental Professionals</em>, published by Wiley-Blackwell.</p>
+<p>Mind Ninja presenter bio and General Dental Council speaker profile</p>
+`,
+    calendar: {
+      startUtc: "2027-02-21T16:00:00Z",
+      endUtc: "2027-02-21T17:30:00Z",
+      timezone: "America/Toronto",
+    },
+  },
+  {
     slug: "where-should-canadian-dentists-invest-2027",
     title: "Where and How Should Canadian Dentists Invest in 2027?",
     navLabel: "Financial Masterclass 2027",

@@ -39,6 +39,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: course.title,
     description: course.description.slice(0, 160),
+    // Hidden (unlisted) courses stay reachable by link but out of search results.
+    ...(course.unlisted ? { robots: { index: false, follow: false } } : {}),
   };
 }
 
