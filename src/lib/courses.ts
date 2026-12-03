@@ -74,9 +74,9 @@ export const courses: Course[] = [
     title: "Preventing Burnout in Dentistry",
     subtitle: "Why It Happens, How to Spot It Early, and What You Can Do About It",
     instructor: "Dr. Mahrukh Khwaja",
-    price: 49,
-    originalPrice: 99,
-    priceOptions: [{ label: "Online Attendance", price: 49, originalPrice: 99 }],
+    price: 99,
+    originalPrice: 200,
+    priceOptions: [{ label: "Online Attendance", price: 99, originalPrice: 200 }],
     date: "Sunday, February 21, 2027",
     time: "11:00 AM – 12:30 PM",
     duration: "90 minutes",
@@ -100,9 +100,9 @@ export const courses: Course[] = [
 <p><strong>Format</strong></p>
 <p>Live online webinar via Zoom</p>
 <p><strong>Early-bird registration</strong></p>
-<p>CAD $49</p>
-<p><strong>Regular registration</strong></p>
 <p>CAD $99</p>
+<p><strong>Regular registration</strong></p>
+<p>CAD $200</p>
 <p><strong>Who should attend</strong></p>
 <p>Practice owners, associate dentists, and dental team members</p>
 <h2>Learning Objectives</h2>
