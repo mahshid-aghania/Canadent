@@ -84,6 +84,8 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Practice Management",
     format: "Live Online Webinar",
+    image: "/course-preventing-burnout-2027.jpg",
+    largePoster: true,
     description:
       "Whether you own a practice or work as an associate, the clinical and emotional demands of dentistry can make it hard to switch off at the end of the day. Dr. Mahrukh Khwaja draws on positive psychology, neuroscience, and mindfulness to help you recognize early signs of burnout, manage daily pressures, and support your dental team. You’ll learn brief mindfulness and self-compassion practices to use between patients, after a difficult appointment, or as you transition home.",
     bodyHtml: `
