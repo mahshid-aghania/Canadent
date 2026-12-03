@@ -77,6 +77,7 @@ export const courses: Course[] = [
     price: 49,
     originalPrice: 99,
     priceOptions: [{ label: "In-Person Attendance", price: 49, originalPrice: 99 }],
+    earlyBirdDeadline: "December 31, 2026",
     date: "Sunday, January 17, 2027",
     time: "11:00 AM – 2:00 PM",
     duration: "3 hours",
@@ -87,11 +88,11 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Practice Management",
     format: "In Person",
-    image: "/course-financial-masterclass-2027.png",
+    image: "/course-financial-masterclass-2027-v2.jpg",
     largePoster: true,
     instructorTitle: "Financial, Accounting, Tax & Legal Professionals",
     instructorBio:
-      "Financial professionals: Fahimeh Sarvestani and Hesam Khasseh (Experior Financial Group). Accounting & tax professionals: Azadeh Zahiri and Keivan Moghtaderizadeh. Legal professional: Vahid Yeganeh, Lawyer.",
+      "Fahimeh Sarvestani, Financial Agency Owner (Experior Financial Group); Hesam Khasseh, Senior Financial Associate (Experior Financial Group); Keivan Moghtaderizadeh, Business Consultant; Azadeh Zahiri, Corporate Accountant; Vahid Yeganeh, Business Lawyer.",
     description:
       "Clinical excellence is only one part of a successful dental career. This multidisciplinary masterclass brings together financial, accounting and legal professionals to help Canadian dentists make informed decisions about their practice, income and long-term wealth. Explore corporate investment opportunities, practice profitability, tax-efficient planning, financing and the legal relationships that support sustainable business growth.\n\nBeyond the course: participants interested in further financial guidance will have the opportunity to connect with financial professionals for personalized consultations tailored to their individual needs, investment objectives and business growth plans.\n\nThe course is delivered in English, in person. Organized by CANADENT and sponsored by Experior Financial Group Inc.\n\nThis course is intended for educational purposes and does not constitute individualized financial, investment, tax or legal advice.",
     bodyHtml: `
@@ -106,7 +107,7 @@ export const courses: Course[] = [
 <p><strong>Venue: </strong>ConfiDentist Conference Hall</p>
 <p><strong>Address: </strong>265 Rimrock Road, Unit 204, North York, ON, Canada</p>
 <p><strong>Language: </strong>English</p>
-<p><strong>Registration fee: </strong><s>$99</s> $49</p>
+<p><strong>Registration fee: </strong><s>$99</s> $49 (early bird discount until December 31, 2026)</p>
 <h2>Who Should Attend?</h2>
 <ul>
   <li>Licensed and incorporated dentists practicing in Canada</li>
@@ -150,12 +151,11 @@ export const courses: Course[] = [
   <li>Develop a clearer financial strategy for 2027 and beyond.</li>
 </ul>
 <h2>Meet Your Speakers</h2>
-<h3>Financial Professionals</h3>
-<p>Fahimeh Sarvestani  |  Experior Financial Group<br />Hesam Khasseh  |  Experior Financial Group</p>
-<h3>Accounting &amp; Tax Professionals</h3>
-<p>Azadeh Zahiri<br />Keivan Moghtaderizadeh</p>
-<h3>Legal Professional</h3>
-<p>Vahid Yeganeh  |  Lawyer</p>
+<p><strong>Fahimeh Sarvestani</strong>  |  Financial Agency Owner, Experior Financial Group</p>
+<p><strong>Hesam Khasseh</strong>  |  Senior Financial Associate, Experior Financial Group</p>
+<p><strong>Keivan Moghtaderizadeh</strong>  |  Business Consultant</p>
+<p><strong>Azadeh Zahiri</strong>  |  Corporate Accountant</p>
+<p><strong>Vahid Yeganeh</strong>  |  Business Lawyer</p>
 <h2>Beyond the Course</h2>
 <p>Participants interested in further financial guidance will have the opportunity to connect with financial professionals for personalized consultations tailored to their individual needs, investment objectives and business growth plans.</p>
 `,
