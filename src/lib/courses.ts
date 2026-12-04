@@ -35,6 +35,11 @@ export type Course = {
    * the detail page stays live for anyone with the direct link.
    */
   unlisted?: boolean;
+  /**
+   * Shown on the course listings as "Upcoming" but not clickable (no course
+   * page link, not in the "Now enrolling" bar) until details are ready.
+   */
+  comingSoon?: boolean;
   description: string;
   /**
    * Optional full page content (HTML). When set, the course page shows this
@@ -70,6 +75,7 @@ export type Course = {
 export const courses: Course[] = [
   {
     slug: "things-i-wish-someone-had-told-me-series-02",
+    comingSoon: true,
     title: "Things I Wish Someone Had Told Me – Series 02",
     subtitle: "A New Dentist's Guide to the Real World",
     instructor: "Dr. Fatemeh Hosseinkhani",
@@ -179,6 +185,7 @@ export const courses: Course[] = [
   },
   {
     slug: "first-scan-to-final-implant-placement",
+    comingSoon: true,
     title: "From First Scan to Final Implant Placement",
     navLabel: "From First Scan to Final Implant Placement",
     subtitle: "Hands-On Full-Arch Implant Training with Dr. Mehdi Adibrad",
