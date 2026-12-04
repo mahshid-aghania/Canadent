@@ -69,6 +69,37 @@ export type Course = {
 
 export const courses: Course[] = [
   {
+    slug: "first-scan-to-final-implant-placement",
+    title: "From First Scan to Final Implant Placement",
+    navLabel: "From First Scan to Final Implant Placement",
+    subtitle: "Hands-On Full-Arch Implant Training with Dr. Mehdi Adibrad",
+    instructor: "Dr. Mehdi Adibrad",
+    price: null,
+    date: "Monday, June 21, 2027",
+    time: "9:30 AM – 5:30 PM",
+    duration: "8 hours",
+    location: "CanaDent Education Center, 265 Rimrock Road, North York, ON",
+    mapUrl:
+      "https://www.google.com/maps/search/?api=1&query=265+Rimrock+Road+North+York+ON",
+    ceCredits: "7 CE Credits",
+    status: "upcoming",
+    category: "Implant Dentistry",
+    format: "Hands-On",
+    image: "/course-first-scan-final-implant-adibrad.jpg",
+    largePoster: true,
+    instructorTitle:
+      "Dental Surgeon · Practice limited to periodontics and implant dentistry",
+    instructorBio:
+      "Dr. Mehdi Adibrad is a dental surgeon whose practice is limited to periodontics and implant dentistry. He holds a Master of Science in Periodontics and Implantology.",
+    description:
+      "From First Scan to Final Implant Placement is a full-day, hands-on full-arch implant training with Dr. Mehdi Adibrad.\n\nMonday, June 21, 2027 · 9:30 AM – 5:30 PM · 7 CE Credits.\n\nThe registration fee will be announced soon.",
+    calendar: {
+      startUtc: "2027-06-21T13:30:00Z",
+      endUtc: "2027-06-21T21:30:00Z",
+      timezone: "America/Toronto",
+    },
+  },
+  {
     slug: "the-mindful-dental-leader",
     title: "The Mindful Dental Leader",
     navLabel: "The Mindful Dental Leader",
