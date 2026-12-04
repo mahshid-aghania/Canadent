@@ -161,10 +161,8 @@ export const courses: Course[] = [
     navLabel: "Financial Masterclass 2027",
     subtitle: "Financial, Tax & Legal Strategies for Long-Term Success — Build Smart. Earn More. Keep More.",
     instructor: "Fahimeh Sarvestani, Hesam Khasseh, Azadeh Zahiri, Keivan Moghtaderizadeh & Vahid Yeganeh",
-    price: 49,
-    originalPrice: 99,
-    priceOptions: [{ label: "In-Person Attendance", price: 49, originalPrice: 99 }],
-    earlyBirdDeadline: "December 31, 2026",
+    price: 99,
+    priceOptions: [{ label: "In-Person Attendance", price: 99 }],
     date: "Sunday, January 17, 2027",
     time: "11:00 AM – 2:00 PM",
     duration: "3 hours",
@@ -194,7 +192,7 @@ export const courses: Course[] = [
 <p><strong>Venue: </strong>ConfiDentist Conference Hall</p>
 <p><strong>Address: </strong>265 Rimrock Road, Unit 204, North York, ON, Canada</p>
 <p><strong>Language: </strong>English</p>
-<p><strong>Registration fee: </strong><s>$99</s> $49 (early bird discount until December 31, 2026)</p>
+<p><strong>Registration fee: </strong>$99</p>
 <h2>Who Should Attend?</h2>
 <ul>
   <li>Licensed and incorporated dentists practicing in Canada</li>
