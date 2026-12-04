@@ -81,6 +81,9 @@ export function buildConfirmationEmail(
     firstName?: string | null;
     lastName?: string | null;
     address?: string | null;
+    couponCode?: string | null;
+    couponLabel?: string | null;
+    couponDiscountCad?: string | null;
   } = {}
 ): string {
   const {
@@ -92,6 +95,9 @@ export function buildConfirmationEmail(
     firstName: givenName = null,
     lastName: familyName = null,
     address = null,
+    couponCode = null,
+    couponLabel = null,
+    couponDiscountCad = null,
   } = extra;
   const isOnline = (attendance ?? "").toLowerCase().includes("online");
   const last4 = maskLast4(phone);
@@ -115,6 +121,10 @@ export function buildConfirmationEmail(
     `
       : "";
 
+  const couponRow = couponCode
+    ? `<tr><td style="${rowLabel}">🏷️ Discount Code</td><td style="${rowValue}">${couponCode}${couponDiscountCad ? ` (−$${couponDiscountCad} CAD)` : couponLabel ? ` (${couponLabel})` : ""}</td></tr>`
+    : "";
+
   const locationValue = isOnline
     ? "Online — joining link emailed before the session"
     : course?.attendanceModes?.find((m) => m.kind === "in-person")?.location ?? course?.location ?? "";
@@ -135,10 +145,11 @@ export function buildConfirmationEmail(
       <tr><td style="${rowLabel}">📍 ${isOnline ? "Format" : "Location"}</td><td style="${rowValue}">${locationValue}</td></tr>
       <tr><td style="${rowLabel}">👨‍⚕️ Instructor</td><td style="${rowValue}">${course.instructor}</td></tr>
       ${course.ceCredits ? `<tr><td style="${rowLabel}">🎓 CE Credits</td><td style="${rowValue}">${course.ceCredits}</td></tr>` : ""}
+      ${couponRow}
       ${taxRows}
       <tr><td style="padding:10px 0;color:#555;font-size:14px;">💳 Total Paid</td><td style="padding:10px 0;font-weight:600;color:#0f2150;font-size:14px;">${amountPaid}</td></tr>
     `
-    : `${attendanceRow}${regRow}${taxRows}<tr><td style="padding:10px 0;color:#555;font-size:14px;">💳 Total Paid</td><td style="padding:10px 0;font-weight:600;color:#0f2150;font-size:14px;">${amountPaid}</td></tr>`;
+    : `${attendanceRow}${regRow}${couponRow}${taxRows}<tr><td style="padding:10px 0;color:#555;font-size:14px;">💳 Total Paid</td><td style="padding:10px 0;font-weight:600;color:#0f2150;font-size:14px;">${amountPaid}</td></tr>`;
 
   // Next steps differ by attendance type — only confirmed facts are stated.
   const nextSteps = isOnline

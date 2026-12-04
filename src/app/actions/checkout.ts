@@ -173,6 +173,21 @@ export async function createCheckoutSession(
           : {}),
         ...utmMetadata,
       },
+      // Mirror the code onto the payment itself so it shows in the Stripe
+      // Payments list (description column) and can be filtered by metadata.
+      payment_intent_data: {
+        description: [
+          course.title,
+          optionLabel,
+          appliedCoupon ? `code ${appliedCoupon.code}` : null,
+        ]
+          .filter(Boolean)
+          .join(" — "),
+        metadata: {
+          slug,
+          ...(appliedCoupon ? { coupon_code: appliedCoupon.code } : {}),
+        },
+      },
       // {CHECKOUT_SESSION_ID} is substituted by Stripe on redirect so the
       // success page can verify the payment server-side before showing success.
       success_url: `${baseUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
