@@ -32,7 +32,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   // Real upcoming courses (soonest first); past courses are excluded automatically.
   const announcements: AnnouncementItem[] = getCourseGroups()
-    .upcoming.slice(0, 4)
+    .upcoming.filter((c) => !c.comingSoon)
+    .slice(0, 4)
     .map((c) => ({
       slug: c.slug,
       label: getCourse(c.slug)?.navLabel ?? c.title.split(":")[0].trim(),

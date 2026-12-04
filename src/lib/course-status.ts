@@ -156,6 +156,8 @@ export type CourseCardModel = {
   /** Struck-through "was" price for the cheapest option, when discounted. */
   originalPriceFrom: number | null;
   hasPriceOptions: boolean;
+  /** Listed as "Upcoming" but not clickable yet. */
+  comingSoon: boolean;
 };
 
 export function toCourseCard(course: Course, now: Date = new Date()): CourseCardModel {
@@ -179,7 +181,7 @@ export function toCourseCard(course: Course, now: Date = new Date()): CourseCard
     description: course.description,
     timing,
     // Registration is only "open" for offerings that are still upcoming.
-    registrationOpen: timing === "upcoming" && course.status === "available",
+    registrationOpen: timing === "upcoming" && course.status === "available" && !course.comingSoon,
     soldOut: course.status === "sold-out",
     earlyBirdDeadline: course.earlyBirdDeadline ?? null,
     isFree: Boolean(course.isFree),
@@ -188,6 +190,7 @@ export function toCourseCard(course: Course, now: Date = new Date()): CourseCard
     priceFrom: cheapestOption ? cheapestOption.price : null,
     originalPriceFrom: cheapestOption?.originalPrice ?? null,
     hasPriceOptions: Boolean(course.priceOptions),
+    comingSoon: Boolean(course.comingSoon),
   };
 }
 

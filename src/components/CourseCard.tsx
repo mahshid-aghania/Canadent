@@ -37,15 +37,14 @@ export function CourseCard({
   emphasizeDateTime?: boolean;
 }) {
   const isPast = course.timing === "past";
+  const comingSoon = course.comingSoon && !isPast;
   const action = isPast ? "View Course Details" : "View Course";
+  const cardClass = `card group flex h-full flex-col overflow-hidden rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2${
+    course.registrationOpen ? " ring-1 ring-[#c9a84c]/50" : ""
+  }`;
 
-  return (
-    <Link
-      href={`/courses/${course.slug}`}
-      className={`card group flex h-full flex-col overflow-hidden rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2${
-        course.registrationOpen ? " ring-1 ring-[#c9a84c]/50" : ""
-      }`}
-    >
+  const body = (
+    <>
       {/* Image — contained (never crops embedded poster text or faces) and
           capped to a compact, uniform height so the card stays scannable.
           Portrait posters sit on the navy backdrop, which they blend into. */}
@@ -127,25 +126,44 @@ export function CourseCard({
 
         {/* Footer: price (upcoming only) + primary action, pinned to bottom */}
         <div className="mt-auto flex items-end justify-between gap-4 border-t border-[#1a1a2e]/8 pt-4">
-          {!isPast ? (
+          {comingSoon ? (
+            <span />
+          ) : !isPast ? (
             <PriceBlock course={course} />
           ) : (
             <span className="text-xs font-medium uppercase tracking-wide text-[#1a1a2e]/40">
               Completed
             </span>
           )}
-          <span
-            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-all group-hover:gap-2.5 ${
-              isPast
-                ? "text-[#1b3a8a]"
-                : "bg-[#c9a84c] px-5 text-white group-hover:bg-[#b8963d]"
-            }`}
-          >
-            {action}
-            <ArrowRight className="h-4 w-4" />
-          </span>
+          {comingSoon ? (
+            <span className="inline-flex min-h-[44px] shrink-0 items-center rounded-full bg-[#1a1a2e]/8 px-5 text-sm font-semibold text-[#1a1a2e]/55">
+              Upcoming
+            </span>
+          ) : (
+            <span
+              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition-all group-hover:gap-2.5 ${
+                isPast
+                  ? "text-[#1b3a8a]"
+                  : "bg-[#c9a84c] px-5 text-white group-hover:bg-[#b8963d]"
+              }`}
+            >
+              {action}
+              <ArrowRight className="h-4 w-4" />
+            </span>
+          )}
         </div>
       </div>
+    </>
+  );
+
+  // Not ready yet: same card, but not a link.
+  if (comingSoon) {
+    return <div className={cardClass.replace(" group ", " ")}>{body}</div>;
+  }
+
+  return (
+    <Link href={`/courses/${course.slug}`} className={cardClass}>
+      {body}
     </Link>
   );
 }
