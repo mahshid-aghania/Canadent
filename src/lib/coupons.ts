@@ -33,6 +33,19 @@ export const COUPONS: Record<string, Coupon> = {
   "CONFI-100": { type: "percent", value: 100, label: "100% off" },
   // Complimentary (100% off) across every course — customer types "free".
   FREE: { type: "percent", value: 100, label: "Complimentary — 100% off" },
+  // $50 off the Financial Masterclass 2027 only ($99 → $49 before tax).
+  CANACLONY: {
+    type: "fixed",
+    value: 50,
+    label: "$50 off",
+    courses: ["where-should-canadian-dentists-invest-2027"],
+  },
+  CANA50: {
+    type: "fixed",
+    value: 50,
+    label: "$50 off",
+    courses: ["where-should-canadian-dentists-invest-2027"],
+  },
   // Complimentary (100% off) access to the Fill Every Chair masterclass only.
   // Restricted to that course so the code can't comp any other registration.
   "FEC-VIP": {
