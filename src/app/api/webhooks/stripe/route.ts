@@ -5,6 +5,9 @@ import { getCourse } from "@/lib/courses";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { buildSponsorshipEmail } from "@/lib/sponsorship-email";
 import { buildConfirmationEmail, formatAddress } from "@/lib/confirmation-email";
+import { buildCouponTallyEmail, tallyCouponUses, trackedCodesFor } from "@/lib/coupon-tally";
+
+const STAFF_CC = ["ar.movasagh@confidentist.ca", "mahshid.aghania@gmail.com", "admin@canadent.net"];
 
 export const dynamic = "force-dynamic";
 
@@ -71,7 +74,7 @@ export async function POST(request: NextRequest) {
         from: "CanaDent Education <noreply@canadent.net>",
         // Same recipients as course registrations: the buyer, plus the CanaDent team.
         to: email,
-        cc: ["ar.movasagh@confidentist.ca", "mahshid.aghania@gmail.com", "admin@canadent.net"],
+        cc: STAFF_CC,
         subject: isSponsorship
           ? `Sponsorship Confirmed — ${title}`
           : `Registration Confirmed — ${title}`,
@@ -84,12 +87,41 @@ export async function POST(request: NextRequest) {
               firstName,
               lastName,
               address,
+              couponCode: session.metadata?.coupon_code ?? null,
+              couponLabel: session.metadata?.coupon_label ?? null,
+              couponDiscountCad: session.metadata?.coupon_discount_cad ?? null,
             }),
       });
       if (error) {
         console.error("[webhook] Resend error:", error);
       } else {
         console.log("[webhook] Email sent:", data?.id);
+      }
+
+      // Staff-only notice with running totals per discount code, for courses
+      // that have their own codes (e.g. CANACLONY / CANA50) or when a code was used.
+      const usedCode = session.metadata?.coupon_code ?? null;
+      const codes = isSponsorship ? [] : trackedCodesFor(slug, usedCode);
+      if (codes.length > 0) {
+        let tally = null;
+        try {
+          tally = await tallyCouponUses(stripe, slug, codes);
+        } catch (e) {
+          console.error("[webhook] Coupon tally failed:", e);
+        }
+        const { error: tallyErr } = await resend.emails.send({
+          from: "CanaDent Education <noreply@canadent.net>",
+          to: STAFF_CC,
+          subject: `Discount codes — ${title}: ${usedCode ? `${usedCode} used` : "no code"}`,
+          html: buildCouponTallyEmail({
+            title,
+            attendeeName: name,
+            attendeeEmail: email,
+            usedCode,
+            tally,
+          }),
+        });
+        if (tallyErr) console.error("[webhook] Coupon tally email error:", tallyErr);
       }
     } else {
       console.warn("[webhook] Missing fields — email:", email, "slug:", slug, "title:", title);
