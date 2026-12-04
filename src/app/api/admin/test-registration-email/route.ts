@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
       couponCode: "CANA50",
       couponDiscountCad: "50.00",
       staffSummaryHtml:
-        `<div style="background:#fff8e1;border:1px solid #f0c36d;border-radius:12px;padding:14px 18px;margin-bottom:20px;font-size:13px;color:#7a5b00;"><strong>TEST EMAIL.</strong> The attendee above is sample data. The Discount Code Summary below shows the real numbers from Stripe right now.</div>` +
+        `<div style="background:#fff8e1;border:1px solid #f0c36d;border-radius:12px;padding:14px 18px;margin-bottom:20px;font-size:13px;color:#7a5b00;"><strong>TEST EMAIL.</strong> The attendee above is sample data. Any registrations listed below are real, from Stripe.</div>` +
         buildCouponSummaryBlock({ usedCode: "CANA50", tally }),
     }),
   });

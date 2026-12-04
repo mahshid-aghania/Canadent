@@ -76,23 +76,13 @@ export function buildCouponSummaryBlock(args: {
   usedCode: string | null;
   tally: CouponTally | null;
 }): string {
-  const { usedCode, tally } = args;
-  const rowLabel = "padding:10px 0;border-bottom:1px solid #f0ebe0;color:#555;font-size:14px;";
-  const rowValue = "padding:10px 0;border-bottom:1px solid #f0ebe0;font-weight:600;color:#0f2150;font-size:14px;";
+  const { tally } = args;
   const th = "padding:8px 6px;border-bottom:2px solid #c9a84c;color:#0f2150;font-size:12px;text-align:left;text-transform:uppercase;letter-spacing:1px;";
   const td = "padding:8px 6px;border-bottom:1px solid #f0ebe0;color:#1a1a2e;font-size:13px;";
 
-  const totals = tally
-    ? Object.entries(tally.byCode)
-        .map(([code, n]) => `<tr><td style="${rowLabel}">🏷️ Registered with ${esc(code)}</td><td style="${rowValue}">${n}</td></tr>`)
-        .join("") +
-      `<tr><td style="${rowLabel}">Registered without a code</td><td style="${rowValue}">${tally.withoutCode}</td></tr>` +
-      `<tr><td style="padding:10px 0;color:#555;font-size:14px;">👥 Total paid registrations</td><td style="padding:10px 0;font-weight:700;color:#0f2150;font-size:14px;">${tally.total}</td></tr>`
-    : `<tr><td style="${rowLabel}" colspan="2">Totals could not be loaded from Stripe right now.</td></tr>`;
-
   const list =
     tally && tally.buyers.length > 0
-      ? `<div style="font-size:13px;font-weight:700;color:#c9a84c;text-transform:uppercase;letter-spacing:1.5px;margin:22px 0 10px;">All Registrations</div>
+      ? `<div style="font-size:13px;font-weight:700;color:#c9a84c;text-transform:uppercase;letter-spacing:1.5px;margin:20px 0 10px;">All Registrations</div>
               <table width="100%" cellpadding="0" cellspacing="0">
                 <tr><th style="${th}">Name</th><th style="${th}">Email</th><th style="${th}">Code</th><th style="${th}">Date</th></tr>
                 ${tally.buyers
@@ -104,15 +94,10 @@ export function buildCouponSummaryBlock(args: {
               </table>`
       : "";
 
+  if (!list) return "";
   return `
-            <!-- Discount code summary (CanaDent team copy only) -->
-            <div style="background:#f9f7f2;border-radius:12px;padding:24px;border-left:4px solid #0f2150;margin-bottom:28px;">
-              <div style="font-size:13px;font-weight:700;color:#0f2150;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;">Discount Code Summary</div>
-              <div style="font-size:12px;color:#888;margin-bottom:14px;">CanaDent team copy — not shown to the attendee</div>
-              <table width="100%" cellpadding="0" cellspacing="0">
-                <tr><td style="${rowLabel}">Code used on this registration</td><td style="${rowValue}">${esc(usedCode ?? "None")}</td></tr>
-                ${totals}
-              </table>
+            <!-- All registrations (CanaDent team copy only) -->
+            <div style="background:#f9f7f2;border-radius:12px;padding:2px 24px 20px;border-left:4px solid #0f2150;margin-bottom:28px;">
               ${list}
             </div>`;
 }
