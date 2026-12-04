@@ -5,7 +5,7 @@ import { getCourse } from "@/lib/courses";
 import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { buildSponsorshipEmail } from "@/lib/sponsorship-email";
 import { buildConfirmationEmail, formatAddress } from "@/lib/confirmation-email";
-import { buildCouponTallyEmail, tallyCouponUses, trackedCodesFor } from "@/lib/coupon-tally";
+import { buildCouponTallyEmail, EXTRA_NOTIFY, tallyCouponUses, trackedCodesFor } from "@/lib/coupon-tally";
 
 const STAFF_CC = ["ar.movasagh@confidentist.ca", "mahshid.aghania@gmail.com", "admin@canadent.net"];
 
@@ -111,7 +111,7 @@ export async function POST(request: NextRequest) {
         }
         const { error: tallyErr } = await resend.emails.send({
           from: "CanaDent Education <noreply@canadent.net>",
-          to: STAFF_CC,
+          to: [...STAFF_CC, ...(EXTRA_NOTIFY[slug] ?? [])],
           subject: `Discount codes — ${title}: ${usedCode ? `${usedCode} used` : "no code"}`,
           html: buildCouponTallyEmail({
             title,
