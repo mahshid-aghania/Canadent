@@ -67,45 +67,52 @@ function esc(v: string): string {
   return v.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
 }
 
-export function buildCouponTallyEmail(args: {
-  title: string;
-  attendeeName: string | null | undefined;
-  attendeeEmail: string;
+/**
+ * Staff-only block inserted into the standard registration email (same
+ * CanaDent template) for the team copy: the code used, totals per code, and
+ * every paid registration with its code.
+ */
+export function buildCouponSummaryBlock(args: {
   usedCode: string | null;
   tally: CouponTally | null;
 }): string {
-  const { title, attendeeName, attendeeEmail, usedCode, tally } = args;
-  const cell = "padding:8px 12px;border:1px solid #e2e8f0;font-size:14px;";
-  const rows = tally
+  const { usedCode, tally } = args;
+  const rowLabel = "padding:10px 0;border-bottom:1px solid #f0ebe0;color:#555;font-size:14px;";
+  const rowValue = "padding:10px 0;border-bottom:1px solid #f0ebe0;font-weight:600;color:#0f2150;font-size:14px;";
+  const th = "padding:8px 6px;border-bottom:2px solid #c9a84c;color:#0f2150;font-size:12px;text-align:left;text-transform:uppercase;letter-spacing:1px;";
+  const td = "padding:8px 6px;border-bottom:1px solid #f0ebe0;color:#1a1a2e;font-size:13px;";
+
+  const totals = tally
     ? Object.entries(tally.byCode)
-        .map(
-          ([code, n]) =>
-            `<tr><td style="${cell}font-weight:600;">${code}</td><td style="${cell}">${n}</td></tr>`
-        )
+        .map(([code, n]) => `<tr><td style="${rowLabel}">🏷️ Registered with ${esc(code)}</td><td style="${rowValue}">${n}</td></tr>`)
         .join("") +
-      `<tr><td style="${cell}">No code</td><td style="${cell}">${tally.withoutCode}</td></tr>` +
-      `<tr><td style="${cell}font-weight:700;">Total paid registrations</td><td style="${cell}font-weight:700;">${tally.total}</td></tr>`
-    : `<tr><td style="${cell}" colspan="2">Totals could not be loaded from Stripe right now.</td></tr>`;
-  return `<div style="font-family:Arial,sans-serif;color:#1a1a2e;max-width:560px">
-  <h2 style="color:#0f2150;margin:0 0 8px">New registration — ${title}</h2>
-  <p style="margin:0 0 4px"><strong>Attendee:</strong> ${esc(attendeeName ?? "—")} (${esc(attendeeEmail)})</p>
-  <p style="margin:0 0 16px"><strong>Discount code used:</strong> ${usedCode ?? "None"}</p>
-  <h3 style="color:#0f2150;margin:0 0 8px">Registrations by discount code (so far)</h3>
-  <table style="border-collapse:collapse">${rows}</table>
-  ${
+      `<tr><td style="${rowLabel}">Registered without a code</td><td style="${rowValue}">${tally.withoutCode}</td></tr>` +
+      `<tr><td style="padding:10px 0;color:#555;font-size:14px;">👥 Total paid registrations</td><td style="padding:10px 0;font-weight:700;color:#0f2150;font-size:14px;">${tally.total}</td></tr>`
+    : `<tr><td style="${rowLabel}" colspan="2">Totals could not be loaded from Stripe right now.</td></tr>`;
+
+  const list =
     tally && tally.buyers.length > 0
-      ? `<h3 style="color:#0f2150;margin:20px 0 8px">All registrations</h3>
-  <table style="border-collapse:collapse">
-    <tr><th style="${cell}text-align:left;">Name</th><th style="${cell}text-align:left;">Email</th><th style="${cell}text-align:left;">Discount code</th><th style="${cell}text-align:left;">Date</th></tr>
-    ${tally.buyers
-      .map(
-        (b) =>
-          `<tr><td style="${cell}">${esc(b.name ?? "—")}</td><td style="${cell}">${esc(b.email ?? "—")}</td><td style="${cell}${b.code ? "font-weight:700;" : ""}">${esc(b.code ?? "No code")}</td><td style="${cell}">${b.date}</td></tr>`
-      )
-      .join("")}
-  </table>`
-      : ""
-  }
-  <p style="color:#888;font-size:12px;margin-top:16px">Internal CanaDent notice — not sent to the attendee. Counts come from paid Stripe checkouts.</p>
-</div>`;
+      ? `<div style="font-size:13px;font-weight:700;color:#c9a84c;text-transform:uppercase;letter-spacing:1.5px;margin:22px 0 10px;">All Registrations</div>
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr><th style="${th}">Name</th><th style="${th}">Email</th><th style="${th}">Code</th><th style="${th}">Date</th></tr>
+                ${tally.buyers
+                  .map(
+                    (b) =>
+                      `<tr><td style="${td}">${esc(b.name ?? "—")}</td><td style="${td}">${esc(b.email ?? "—")}</td><td style="${td}${b.code ? "font-weight:700;color:#0f2150;" : "color:#888;"}">${esc(b.code ?? "No code")}</td><td style="${td}white-space:nowrap;">${b.date}</td></tr>`
+                  )
+                  .join("")}
+              </table>`
+      : "";
+
+  return `
+            <!-- Discount code summary (CanaDent team copy only) -->
+            <div style="background:#f9f7f2;border-radius:12px;padding:24px;border-left:4px solid #0f2150;margin-bottom:28px;">
+              <div style="font-size:13px;font-weight:700;color:#0f2150;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;">Discount Code Summary</div>
+              <div style="font-size:12px;color:#888;margin-bottom:14px;">CanaDent team copy — not shown to the attendee</div>
+              <table width="100%" cellpadding="0" cellspacing="0">
+                <tr><td style="${rowLabel}">Code used on this registration</td><td style="${rowValue}">${esc(usedCode ?? "None")}</td></tr>
+                ${totals}
+              </table>
+              ${list}
+            </div>`;
 }
