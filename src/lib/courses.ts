@@ -232,7 +232,7 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Practice Management",
     format: "Live Online Webinar",
-    image: "/course-mindful-dental-leader-2027.jpg",
+    image: "/course-mindful-dental-leader-2027-v2.jpg",
     largePoster: true,
     description:
       "Whether you own a practice or work as an associate, the clinical and emotional demands of dentistry can make it hard to switch off at the end of the day. Dr. Mahrukh Khwaja draws on positive psychology, neuroscience, and mindfulness to help you recognize early signs of burnout, manage daily pressures, and support your dental team. You’ll learn brief mindfulness and self-compassion practices to use between patients, after a difficult appointment, or as you transition home.",
@@ -415,8 +415,8 @@ export const courses: Course[] = [
     status: "available",
     category: "Implant Dentistry",
     format: "Online Webinar",
-    image: "/course-immediate-implant-adibrad.jpeg",
-    posterImage: "/course-immediate-implant-adibrad.jpeg",
+    image: "/course-immediate-implant-adibrad-v2.jpeg",
+    posterImage: "/course-immediate-implant-adibrad-v2.jpeg",
     externalUrl:
       "https://lp.constantcontactpages.com/sl/TXTUYV2/NewlyGraduatedDentists",
     instructorTitle:
