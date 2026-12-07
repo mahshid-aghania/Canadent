@@ -273,7 +273,7 @@ export const courses: Course[] = [
   },
   {
     slug: "where-should-canadian-dentists-invest-2027",
-    title: "Where and How Should Canadian Dentists Invest in 2027?",
+    title: "Building a Stronger Dental Practice",
     navLabel: "Financial Masterclass 2027",
     subtitle: "Financial, Tax & Legal Strategies for Long-Term Success — Build Smart. Earn More. Keep More.",
     instructor: "Fahimeh Sarvestani, Hesam Khasseh, Azadeh Zahiri, Keivan Moghtaderizadeh & Vahid Yeganeh",
@@ -289,7 +289,7 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Practice Management",
     format: "In Person",
-    image: "/course-financial-masterclass-2027-v2.jpg",
+    image: "/course-financial-masterclass-2027-v3.jpg",
     largePoster: true,
     instructorTitle: "Financial, Accounting, Tax & Legal Professionals",
     instructorBio:
