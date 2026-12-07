@@ -26,7 +26,7 @@ export type CouponTally = {
 
 /** Extra people notified (staff tally email) for specific courses. */
 export const EXTRA_NOTIFY: Record<string, string[]> = {
-  "where-should-canadian-dentists-invest-2027": ["hesam34830@gmail.com"],
+  "where-should-canadian-dentists-invest-2027": ["hesam34830@gmail.com", "fsarvestani@experiorfinancial.ca"],
 };
 
 /**
