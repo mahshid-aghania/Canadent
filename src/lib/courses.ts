@@ -275,7 +275,7 @@ export const courses: Course[] = [
     slug: "where-should-canadian-dentists-invest-2027",
     title: "Building a Stronger Dental Practice",
     navLabel: "Financial Masterclass 2027",
-    subtitle: "Financial, Tax & Legal Strategies for Long-Term Success — Build Smart. Earn More. Keep More.",
+    subtitle: "Wealth | Law | Tax — Where Professional Expertise Meets Prosperity",
     instructor: "Fahimeh Sarvestani, Hesam Khasseh, Azadeh Zahiri, Keivan Moghtaderizadeh & Vahid Yeganeh",
     price: 99,
     priceOptions: [{ label: "In-Person Attendance", price: 99 }],
@@ -289,11 +289,11 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Practice Management",
     format: "In Person",
-    image: "/course-financial-masterclass-2027-v3.jpg",
+    image: "/course-financial-masterclass-2027-v4.jpg",
     largePoster: true,
     instructorTitle: "Financial, Accounting, Tax & Legal Professionals",
     instructorBio:
-      "Fahimeh Sarvestani, Financial Agency Owner (Experior Financial Group); Hesam Khasseh, Senior Financial Associate (Experior Financial Group); Keivan Moghtaderizadeh, Business Consultant; Azadeh Zahiri, Corporate Accountant; Vahid Yeganeh, Business Lawyer.",
+      "Fahimeh Sarvestani, Financial Agency Owner (Experior Financial Group); Hesam Khasseh, Senior Financial Associate (Experior Financial Group); Keivan Moghtaderizadeh, Business Developer; Azadeh Zahiri, Corporate Accountant; Vahid Yeganeh, Business Lawyer.",
     description:
       "Clinical excellence is only one part of a successful dental career. This multidisciplinary masterclass brings together financial, accounting and legal professionals to help Canadian dentists make informed decisions about their practice, income and long-term wealth. Explore corporate investment opportunities, practice profitability, tax-efficient planning, financing and the legal relationships that support sustainable business growth.\n\nBeyond the course: participants interested in further financial guidance will have the opportunity to connect with financial professionals for personalized consultations tailored to their individual needs, investment objectives and business growth plans.\n\nThe course is delivered in English, in person. Organized by CANADENT and sponsored by Experior Financial Group Inc.\n\nThis course is intended for educational purposes and does not constitute individualized financial, investment, tax or legal advice.",
     bodyHtml: `
@@ -354,7 +354,7 @@ export const courses: Course[] = [
 <h2>Meet Your Speakers</h2>
 <p><strong>Fahimeh Sarvestani</strong>  |  Financial Agency Owner, Experior Financial Group</p>
 <p><strong>Hesam Khasseh</strong>  |  Senior Financial Associate, Experior Financial Group</p>
-<p><strong>Keivan Moghtaderizadeh</strong>  |  Business Consultant</p>
+<p><strong>Keivan Moghtaderizadeh</strong>  |  Business Developer</p>
 <p><strong>Azadeh Zahiri</strong>  |  Corporate Accountant</p>
 <p><strong>Vahid Yeganeh</strong>  |  Business Lawyer</p>
 <h2>Beyond the Course</h2>
