@@ -100,7 +100,7 @@ export function CourseCard({
           <div className="flex items-center gap-2">
             <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: "#c9a84c" }} />
             <span>
-              <span className={emphasizeDateTime ? "font-bold text-black" : undefined}>
+              <span className="font-bold text-black">
                 {course.date}
                 {emphasizeDateTime && course.time ? ` · ${course.time}` : null}
               </span>
