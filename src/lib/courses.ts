@@ -191,7 +191,7 @@ export const courses: Course[] = [
     subtitle: "Hands-On Full-Arch Implant Training with Dr. Mehdi Adibrad",
     instructor: "Dr. Mehdi Adibrad",
     price: null,
-    date: "Monday, June 21, 2027",
+    date: "Sunday, June 20, 2027",
     time: "9:30 AM – 5:30 PM",
     duration: "8 hours",
     location: "CanaDent Education Center, 265 Rimrock Road, North York, ON",
@@ -201,17 +201,17 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Implant Dentistry",
     format: "Hands-On",
-    image: "/course-first-scan-final-implant-adibrad.jpg",
+    image: "/course-first-scan-final-implant-adibrad-v2.jpg",
     largePoster: true,
     instructorTitle:
       "Dental Surgeon · Practice limited to periodontics and implant dentistry",
     instructorBio:
       "Dr. Mehdi Adibrad is a dental surgeon whose practice is limited to periodontics and implant dentistry. He holds a Master of Science in Periodontics and Implantology.",
     description:
-      "From First Scan to Final Implant Placement is a full-day, hands-on full-arch implant training with Dr. Mehdi Adibrad.\n\nMonday, June 21, 2027 · 9:30 AM – 5:30 PM · 7 CE Credits.\n\nThe registration fee will be announced soon.",
+      "From First Scan to Final Implant Placement is a full-day, hands-on full-arch implant training with Dr. Mehdi Adibrad.\n\nSunday, June 20, 2027 · 9:30 AM – 5:30 PM · 7 CE Credits.\n\nThe registration fee will be announced soon.",
     calendar: {
-      startUtc: "2027-06-21T13:30:00Z",
-      endUtc: "2027-06-21T21:30:00Z",
+      startUtc: "2027-06-20T13:30:00Z",
+      endUtc: "2027-06-20T21:30:00Z",
       timezone: "America/Toronto",
     },
   },
