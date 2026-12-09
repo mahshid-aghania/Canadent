@@ -187,7 +187,7 @@ function PreviousCourseCard({
           <div className="flex items-center gap-2">
             <Calendar className="h-3.5 w-3.5 shrink-0" style={{ color: "#c9a84c" }} aria-hidden="true" />
             <span>
-              Originally held {course.date}
+              Originally held <span className="font-bold text-black">{course.date}</span>
               {course.format ? <span className="text-[#1a1a2e]/40"> · {course.format}</span> : null}
             </span>
           </div>
