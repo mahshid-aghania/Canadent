@@ -36,6 +36,12 @@ export type CoursePackage = {
   /** Combined package price in CAD, tax-exclusive (HST added at checkout). */
   totalCAD: number;
   courses: PackageCourse[];
+  /** Name shown on the Stripe checkout and receipts (defaults to "CanaDent N-Course Package"). */
+  productName?: string;
+  /** Regular (undiscounted) value in CAD, tax-exclusive, for "was" pricing. */
+  regularCAD?: number;
+  /** Last moment the bundle price applies (ISO). Checkout is refused afterwards. */
+  offerEndsISO?: string;
 };
 
 // ── Shared course entries (reused across bundles) ───────────────────────────
@@ -166,10 +172,78 @@ export const fourCoursePackage: CoursePackage = {
   ],
 };
 
+// ── CANADENT 2027 Professional Growth Bundle ────────────────────────────────
+// Four first-half-2027 events for $1,999 CAD (tax-exclusive; regular $2,690),
+// on sale only until Dec 31, 2026. Shared by direct link only — it is not linked
+// from the site navigation, footer or course list.
+export const growthBundle2027: CoursePackage = {
+  slug: "professional-growth-bundle-2027",
+  route: "/packages/professional-growth-bundle-2027",
+  title: "The CANADENT 2027 Professional Growth Bundle",
+  eyebrow: "Exclusive Year-End Offer",
+  totalCAD: 1999,
+  regularCAD: 2690,
+  productName: "CANADENT 2027 Professional Growth Bundle",
+  // 11:59 PM Toronto time on Dec 31, 2026.
+  offerEndsISO: "2027-01-01T04:59:59Z",
+  courses: [
+    {
+      slug: "where-should-canadian-dentists-invest-2027",
+      title: "Building a Stronger Dental Practice",
+      instructor: "Wealth | Law | Tax · Multidisciplinary panel",
+      image: "/course-financial-masterclass-2027-v4.jpg",
+      summary:
+        "Discover how business consulting, financial planning, insurance, taxation, and legal strategies work together to build a stronger and more financially sustainable dental practice. Benefit from multidisciplinary expertise, real-world case analysis, and practical insights into everyday business decisions.",
+      allocationCAD: 99,
+      href: "/courses/where-should-canadian-dentists-invest-2027",
+      confirmed: true,
+    },
+    {
+      slug: "the-mindful-dental-leader",
+      title: "The Mindful Dental Leader",
+      instructor: "Dr. Mahrukh Khwaja",
+      image: "/course-mindful-dental-leader-2027-v2.jpg",
+      summary:
+        "Discover evidence-based strategies to prevent burnout, manage professional stress, strengthen resilience, and create a healthier workplace culture. Learn how to protect your energy, your team, and your practice.",
+      allocationCAD: 99,
+      href: "/courses/the-mindful-dental-leader",
+      confirmed: true,
+    },
+    {
+      slug: "daily-unique-orthodontic-techniques",
+      title: "Daily and Unique Orthodontic Techniques for Prosthodontics",
+      instructor: "Dr. John C. Voudouris",
+      image: "/course-orthodontic-prosthodontics-poster.jpeg",
+      summary:
+        "Explore advanced orthodontic techniques, aligner supercorrection, rapid Class II distalization, and practical clinical strategies to enhance treatment efficiency and predictability.",
+      allocationCAD: 450,
+      href: "/courses/daily-unique-orthodontic-techniques",
+      confirmed: true,
+    },
+    {
+      slug: "first-scan-to-final-implant-placement",
+      title: "From First Scan to Final Implant Placement",
+      instructor: "Dr. Mehdi Adibrad · Hands-On Full-Arch Implant Training",
+      image: "/course-first-scan-final-implant-adibrad-v2.jpg",
+      summary:
+        "Take your implant dentistry skills to the next level through practical, hands-on training covering the full-arch implant workflow, from initial digital scanning to final implant placement.",
+      allocationCAD: 1351,
+      href: "/courses/first-scan-to-final-implant-placement",
+      confirmed: true,
+    },
+  ],
+};
+
+/** True once a time-limited bundle's offer has ended. */
+export function isOfferExpired(pkg: CoursePackage, now: Date = new Date()): boolean {
+  return Boolean(pkg.offerEndsISO && now.getTime() > Date.parse(pkg.offerEndsISO));
+}
+
 /** Every bundle, keyed for lookup by the checkout action and pages. */
 export const coursePackages: CoursePackage[] = [
   fiveCoursePackage,
   fourCoursePackage,
+  growthBundle2027,
 ];
 
 /** Find a bundle by its slug (used by the server checkout action). */
