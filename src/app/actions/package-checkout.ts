@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { redirect } from "next/navigation";
 import { getHstTaxRateId } from "@/lib/stripe-tax";
 import { TAX_LABEL, TAX_PERCENTAGE } from "@/lib/tax";
-import { getPackage, isPackageComplete } from "@/lib/package";
+import { getPackage, isOfferExpired, isPackageComplete } from "@/lib/package";
 
 // Human-readable count words for the Stripe product name (e.g. "Four-Course").
 const COUNT_WORDS = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven"];
@@ -32,7 +32,7 @@ export async function createPackageCheckout(
   const PACKAGE_TOTAL_CENTS = pkg.totalCAD * 100;
   const PACKAGE_SLUG = pkg.slug;
   const countWord = COUNT_WORDS[pkg.courses.length] ?? String(pkg.courses.length);
-  const PACKAGE_TITLE = `CanaDent ${countWord}-Course Package`;
+  const PACKAGE_TITLE = pkg.productName ?? `CanaDent ${countWord}-Course Package`;
 
   // Hard stop: never create a payment while a bundle is unfinished (a course is
   // still a placeholder). This keeps any preview bundle from ever charging.
@@ -40,6 +40,14 @@ export async function createPackageCheckout(
     return {
       error:
         "This package is not yet available for online registration. Please call 1.437.370.0122 or email admin@canadent.net.",
+    };
+  }
+
+  // Time-limited bundles stop selling at their advertised price once the offer ends.
+  if (isOfferExpired(pkg)) {
+    return {
+      error:
+        "This offer has ended. Please call 1.437.370.0122 or email admin@canadent.net for current options.",
     };
   }
 
