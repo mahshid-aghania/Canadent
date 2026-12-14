@@ -234,6 +234,44 @@ export const growthBundle2027: CoursePackage = {
   ],
 };
 
+// ── CANADENT 2027 Practice & Leadership Bundle ──────────────────────────────
+// Two early-2027 events for $199 CAD (tax-exclusive; shown against a regular
+// $240). Shared by direct link only — not linked from navigation, footer or the
+// course list, and kept out of search results (noindex).
+export const practiceLeadershipBundle2027: CoursePackage = {
+  slug: "practice-leadership-bundle-2027",
+  route: "/packages/practice-leadership-bundle-2027",
+  title: "The CANADENT 2027 Practice & Leadership Bundle",
+  eyebrow: "Exclusive Bundle Offer",
+  totalCAD: 199,
+  regularCAD: 240,
+  productName: "CANADENT 2027 Practice & Leadership Bundle",
+  courses: [
+    {
+      slug: "where-should-canadian-dentists-invest-2027",
+      title: "Building a Stronger Dental Practice",
+      instructor: "Wealth | Law | Tax · Multidisciplinary panel",
+      image: "/course-financial-masterclass-2027-v4.jpg",
+      summary:
+        "Discover how business consulting, financial planning, insurance, taxation, and legal strategies work together to build a stronger and more financially sustainable dental practice. Benefit from multidisciplinary expertise, real-world case analysis, and practical insights into everyday business decisions.",
+      allocationCAD: 80,
+      href: "/courses/where-should-canadian-dentists-invest-2027",
+      confirmed: true,
+    },
+    {
+      slug: "the-mindful-dental-leader",
+      title: "The Mindful Dental Leader",
+      instructor: "Dr. Mahrukh Khwaja",
+      image: "/course-mindful-dental-leader-2027-v2.jpg",
+      summary:
+        "Discover evidence-based strategies to prevent burnout, manage professional stress, strengthen resilience, and create a healthier workplace culture. Learn how to protect your energy, your team, and your practice.",
+      allocationCAD: 119,
+      href: "/courses/the-mindful-dental-leader",
+      confirmed: true,
+    },
+  ],
+};
+
 /** True once a time-limited bundle's offer has ended. */
 export function isOfferExpired(pkg: CoursePackage, now: Date = new Date()): boolean {
   return Boolean(pkg.offerEndsISO && now.getTime() > Date.parse(pkg.offerEndsISO));
@@ -244,6 +282,7 @@ export const coursePackages: CoursePackage[] = [
   fiveCoursePackage,
   fourCoursePackage,
   growthBundle2027,
+  practiceLeadershipBundle2027,
 ];
 
 /** Find a bundle by its slug (used by the server checkout action). */
