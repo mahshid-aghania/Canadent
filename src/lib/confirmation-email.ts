@@ -86,6 +86,8 @@ export function buildConfirmationEmail(
     couponDiscountCad?: string | null;
     /** Internal-only HTML block (staff copy), shown under Course Details. */
     staffSummaryHtml?: string | null;
+    /** Second course + bundle savings block (checkout upsell orders). */
+    bundleHtml?: string | null;
   } = {}
 ): string {
   const {
@@ -101,6 +103,7 @@ export function buildConfirmationEmail(
     couponLabel = null,
     couponDiscountCad = null,
     staffSummaryHtml = null,
+    bundleHtml = null,
   } = extra;
   const isOnline = (attendance ?? "").toLowerCase().includes("online");
   const last4 = maskLast4(phone);
@@ -234,6 +237,8 @@ export function buildConfirmationEmail(
                 ${details}
               </table>
             </div>
+
+            ${bundleHtml ?? ""}
 
             ${staffSummaryHtml ?? ""}
 

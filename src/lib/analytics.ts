@@ -13,6 +13,12 @@ export type FunnelEvent =
   | "coupon_applied"
   | "payment_completed"
   | "free_registration_completed"
+  // ── Checkout upsell ──
+  | "upsell_displayed"
+  | "upsell_accepted"
+  | "upsell_declined"
+  | "upsell_removed"
+  | "upsell_checkout_started"
   // ── "Request This Course Again" demand funnel ──
   | "request_card_viewed"
   | "request_course_selected"
@@ -31,6 +37,8 @@ type FunnelPayload = {
   surface?: string;
   /** Normalised coupon code applied at checkout, e.g. "SAVE50". Never PII. */
   code?: string;
+  /** Upsell campaign id (checkout upsell events). */
+  campaign?: string;
 };
 
 // Keys that must never appear in an analytics payload.
