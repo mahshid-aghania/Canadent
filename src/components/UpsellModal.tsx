@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AlertCircle, Award, CalendarDays, Check, Clock, Lock, Sparkles, Video, X } from "lucide-react";
+import { AlertCircle, Check, Lock, Sparkles, X } from "lucide-react";
 import type { UpsellOffer } from "@/lib/upsell";
 import { formatCAD } from "@/lib/upsell-pricing";
-import { TAX_LABEL, TAX_PERCENTAGE } from "@/lib/tax";
+import { TAX_LABEL } from "@/lib/tax";
 
 const GREEN = "#15803d";
 const GREEN_SOFT = "#ecfdf3";
@@ -117,16 +117,6 @@ export function UpsellModal({
     </svg>
   );
 
-  const row = (label: React.ReactNode, value: React.ReactNode, opts: { muted?: boolean; green?: boolean; strong?: boolean } = {}) => (
-    <div
-      className={`flex items-baseline justify-between gap-3 ${opts.strong ? "font-semibold" : ""}`}
-      style={{ color: opts.green ? GREEN : opts.muted ? "rgba(26,26,46,0.6)" : NAVY }}
-    >
-      <span className="min-w-0">{label}</span>
-      <span className="shrink-0 tabular-nums">{value}</span>
-    </div>
-  );
-
   const sheet = (
     <div
       ref={dialogRef}
@@ -158,7 +148,7 @@ export function UpsellModal({
         <X className="h-4 w-4" />
       </button>
 
-      <div className="px-5 sm:px-7 pt-5 sm:pt-7 pb-5">
+      <div className="px-5 sm:px-7 pt-5 sm:pt-6 pb-4">
         {/* Header */}
         <span
           className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em]"
@@ -182,105 +172,43 @@ export function UpsellModal({
           </div>
         ) : (
           <>
-            <h2 id="upsell-title" className="font-heading text-[1.4rem] sm:text-[1.7rem] font-bold leading-tight mt-4 pr-8" style={{ color: NAVY }}>
+            <h2 id="upsell-title" className="font-heading text-[1.3rem] sm:text-[1.5rem] font-bold leading-tight mt-3 pr-8" style={{ color: NAVY }}>
               {offer.headline}
             </h2>
-            <p id="upsell-message" className="text-[14px] sm:text-[15px] text-[#1a1a2e]/65 leading-relaxed mt-2">
-              {offer.message}
-            </p>
+            <p id="upsell-message" className="sr-only">{offer.message}</p>
           </>
         )}
 
-        {/* Course card */}
+        {/* Compact course card */}
         <div
-          className={`mt-5 rounded-2xl border transition-colors duration-300 ${accepted ? "upsell-card--on" : ""}`}
+          className={`mt-4 flex items-center gap-3 rounded-2xl border p-3 transition-colors duration-300 ${accepted ? "upsell-card--on" : ""}`}
           style={{ borderColor: accepted ? "rgba(21,128,61,0.45)" : "#e6ebf3", background: accepted ? "#fbfefc" : "#fff" }}
         >
-          <div className="flex items-center gap-2 px-4 pt-3 text-xs font-semibold" style={{ color: GREEN }}>
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            {offer.recommendationLabel}
-          </div>
-          <div className="flex gap-4 p-4">
-            {c.image && (
-              <div className="relative shrink-0 w-[92px] sm:w-[112px] aspect-[4/5] rounded-xl overflow-hidden bg-[#0f2150]">
-                <Image src={c.image} alt={`${c.title} poster`} fill sizes="112px" className="object-cover" />
-              </div>
-            )}
-            <div className="min-w-0 flex-1">
-              <h3 className="font-heading text-lg font-bold leading-snug" style={{ color: NAVY }}>{c.title}</h3>
-              {c.subtitle && <p className="text-[13px] text-[#1a1a2e]/60 leading-snug mt-0.5">{c.subtitle}</p>}
-              <p className="text-[13px] font-semibold mt-1.5" style={{ color: "#1b3a8a" }}>{c.instructor}</p>
-              <ul className="mt-2 grid grid-cols-1 gap-1 text-[12.5px] text-[#1a1a2e]/70">
-                <li className="flex items-center gap-1.5"><CalendarDays className="h-3.5 w-3.5 text-[#b08d2e]" aria-hidden="true" />{c.date}</li>
-                {c.time && <li className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-[#b08d2e]" aria-hidden="true" />{c.time} ET</li>}
-                {c.format && <li className="flex items-center gap-1.5"><Video className="h-3.5 w-3.5 text-[#b08d2e]" aria-hidden="true" />{c.format}</li>}
-                {c.ce && <li className="flex items-center gap-1.5"><Award className="h-3.5 w-3.5 text-[#b08d2e]" aria-hidden="true" />{c.ce}</li>}
-              </ul>
+          {c.image && (
+            <div className="relative shrink-0 w-[64px] aspect-[4/5] rounded-lg overflow-hidden bg-[#0f2150]">
+              <Image src={c.image} alt={`${c.title} poster`} fill sizes="64px" className="object-cover" />
             </div>
-          </div>
-          {offer.benefits.length > 0 && (
-            <ul className="px-4 pb-4 space-y-1.5">
-              {offer.benefits.map((b) => (
-                <li key={b} className="flex items-start gap-2 text-[13.5px] text-[#1a1a2e]/75">
-                  <span className="mt-0.5 h-4 w-4 shrink-0 rounded-full flex items-center justify-center" style={{ background: GREEN_SOFT }}>
-                    <Check className="h-3 w-3" style={{ color: GREEN }} strokeWidth={3} aria-hidden="true" />
-                  </span>
-                  {b}
-                </li>
-              ))}
-            </ul>
           )}
-          <div className="flex items-center justify-between border-t border-[#eef1f6] px-4 py-3">
-            <div className="flex items-baseline gap-2">
-              {c.originalPrice != null && c.originalPrice > c.price && (
-                <span className="text-sm text-[#1a1a2e]/40 line-through">${formatCAD(c.originalPrice)}</span>
-              )}
-              <span className="font-semibold" style={{ color: NAVY }}>${formatCAD(c.price)} CAD</span>
+          <div className="min-w-0 flex-1">
+            <h3 className="font-heading text-base font-bold leading-snug" style={{ color: NAVY }}>{c.title}</h3>
+            <p className="text-[12.5px] text-[#1a1a2e]/60 mt-0.5">
+              {[c.date, c.ce].filter(Boolean).join(" · ")}
+            </p>
+            <div className="mt-1 flex items-baseline gap-2 text-sm">
+              <span className="line-through text-[#1a1a2e]/40">${formatCAD(c.price)}</span>
+              <span className="font-semibold" style={{ color: GREEN }}>Save {q.effectivePercent}% on both</span>
             </div>
-            {accepted ? (
-              <button
-                type="button"
-                onClick={onRemove}
-                disabled={pending}
-                className="text-xs font-semibold underline underline-offset-2 text-[#1a1a2e]/55 hover:text-[#b91c1c] disabled:opacity-50"
-              >
-                Remove course
-              </button>
-            ) : (
-              <span className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold" style={{ background: GREEN_SOFT, color: GREEN }}>
-                Save {q.effectivePercent}% on both
-              </span>
-            )}
           </div>
-        </div>
-
-        {/* Savings */}
-        <div className="mt-5 rounded-2xl p-4 sm:p-5" style={{ background: "#f7f9fc" }}>
-          <p className="font-heading text-base font-bold" style={{ color: NAVY }}>{offer.savingsHeadline}</p>
-          <div className="mt-3 space-y-1.5 text-sm" aria-live="polite">
-            {row(<>{offer.trigger.title} <span className="text-[#1a1a2e]/45">(your selection)</span></>, `$${formatCAD(q.triggerPrice)}`, { muted: true })}
-            {q.couponDiscount > 0 && row("Promo code", `−$${formatCAD(q.couponDiscount)}`, { green: true })}
-            {row(c.title, `$${formatCAD(q.addonPrice)}`, { muted: true })}
-            <div className="border-t border-[#e6ebf3] my-2" />
-            {row("Combined subtotal", <span className="line-through text-[#1a1a2e]/45">${formatCAD(q.combinedSubtotal)}</span>, { muted: true })}
-            {row(`Exclusive bundle discount (${q.effectivePercent}%)`, `−$${formatCAD(q.bundleDiscount)}`, { green: true, strong: true })}
-            <div className="flex items-baseline justify-between pt-1">
-              <span className="font-semibold" style={{ color: NAVY }}>Your new subtotal</span>
-              <span className="font-heading text-2xl font-bold tabular-nums" style={{ color: NAVY }}>
-                ${formatCAD(accepted ? shownSubtotal : q.newSubtotal)}
-              </span>
-            </div>
-            {row(`${TAX_PERCENTAGE}% ${TAX_LABEL}`, `$${formatCAD(q.tax)}`, { muted: true })}
-            {row(<span className="font-semibold">Final payable amount</span>, <span className="font-bold">${formatCAD(q.total)} CAD</span>)}
-          </div>
-          <div
-            className="mt-4 rounded-xl px-3.5 py-2.5 text-sm font-semibold flex items-center gap-2"
-            style={{ background: GREEN_SOFT, color: GREEN }}
-          >
-            <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-            You&apos;re saving ${formatCAD(q.bundleDiscount)} by adding this course today!
-          </div>
-          <p className="mt-2 text-[12px] text-[#1a1a2e]/50">{offer.stackingNote}</p>
+          {accepted && (
+            <button
+              type="button"
+              onClick={onRemove}
+              disabled={pending}
+              className="shrink-0 self-start text-xs font-semibold underline underline-offset-2 text-[#1a1a2e]/55 hover:text-[#b91c1c] disabled:opacity-50"
+            >
+              Remove
+            </button>
+          )}
         </div>
 
         {error && (
@@ -298,7 +226,7 @@ export function UpsellModal({
           <span className="text-[#1a1a2e]/60">
             Both courses{" "}
             <span className="line-through text-[#1a1a2e]/40">${formatCAD(q.combinedSubtotal)}</span>{" "}
-            <span className="font-bold" style={{ color: NAVY }}>${formatCAD(q.newSubtotal)}</span>
+            <span className="font-bold tabular-nums" style={{ color: NAVY }}>${formatCAD(accepted ? shownSubtotal : q.newSubtotal)}</span>
             <span className="text-[#1a1a2e]/45 whitespace-nowrap"> + {TAX_LABEL}</span>
           </span>
           <span className="shrink-0 rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: GREEN_SOFT, color: GREEN }}>
@@ -318,9 +246,6 @@ export function UpsellModal({
               {pending ? spinner : <Lock className="h-4 w-4" aria-hidden="true" />}
               {pending ? "Redirecting to secure payment…" : `Continue to secure payment — $${formatCAD(shownTotal)}`}
             </button>
-            <p className="mt-2 text-center text-xs text-[#1a1a2e]/50">
-              Both courses, one payment. Your details are entered on the next, secure page.
-            </p>
           </>
         ) : (
           <>
@@ -334,9 +259,6 @@ export function UpsellModal({
             >
               Add course &amp; save ${formatCAD(q.bundleDiscount)}
             </button>
-            <p className="mt-2 text-center text-xs text-[#1a1a2e]/50">
-              Exclusive savings applied automatically. No promo code needed.
-            </p>
             <button
               type="button"
               onClick={onDecline}
