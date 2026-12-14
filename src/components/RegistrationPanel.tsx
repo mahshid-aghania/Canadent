@@ -3,6 +3,15 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
 import { AlertCircle, Check, MapPin, Video, GraduationCap } from "lucide-react";
 import { createCheckoutSession, previewCoupon } from "@/app/actions/checkout";
+import {
+  createBundleCheckout,
+  getUpsellOffer,
+  recordUpsellEvent,
+} from "@/app/actions/upsell";
+// Type-only: erased at build time, so no server code reaches the browser.
+import type { UpsellOffer } from "@/lib/upsell";
+import { UpsellModal } from "@/components/UpsellModal";
+import { formatCAD } from "@/lib/upsell-pricing";
 import { registerFree } from "@/app/actions/free-registration";
 // Type-only import — erased at build time, so the coupon codes in lib/coupons
 // are never bundled into the client.
@@ -62,6 +71,37 @@ export function RegistrationPanel({ slug, title, price, options, modes }: Props)
   const [panelInView, setPanelInView] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
+  // ── Checkout upsell ── offered once per checkout attempt, never auto-added.
+  const [upsell, setUpsell] = useState<UpsellOffer | null>(null);
+  const [upsellOpen, setUpsellOpen] = useState(false);
+  const [upsellAccepted, setUpsellAccepted] = useState(false);
+  const [upsellChecked, setUpsellChecked] = useState(false);
+  const [upsellError, setUpsellError] = useState<string | null>(null);
+  const attemptIdRef = useRef<string>("");
+  function attemptId(): string {
+    if (!attemptIdRef.current) {
+      attemptIdRef.current =
+        typeof crypto !== "undefined" && "randomUUID" in crypto
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    }
+    return attemptIdRef.current;
+  }
+  /** The price or code changed: this is a new checkout attempt. */
+  function resetUpsell() {
+    setUpsell(null);
+    setUpsellOpen(false);
+    setUpsellAccepted(false);
+    setUpsellChecked(false);
+    setUpsellError(null);
+    attemptIdRef.current = "";
+  }
+  function logUpsell(event: "displayed" | "accepted" | "declined" | "removed", offer: UpsellOffer) {
+    track(`upsell_${event}` as const, { slug, campaign: offer.campaignId, price: offer.quote.addonPrice });
+    // Fire-and-forget: tracking must never block or break checkout.
+    recordUpsellEvent(offer.campaignId, event, attemptId(), slug, offer.course.slug).catch(() => {});
+  }
+
   // $0 ("free") registration — handled entirely on the front end, no Stripe.
   const [freeForm, setFreeForm] = useState({
     firstName: "",
@@ -119,6 +159,7 @@ export function RegistrationPanel({ slug, title, price, options, modes }: Props)
   // A coupon is validated against a specific fee, so drop it if the attendance
   // option (and therefore the price) changes — the visitor can re-apply.
   function clearCoupon() {
+    resetUpsell();
     setCouponApplied(null);
     setCouponError(null);
     setCouponInput("");
@@ -189,6 +230,7 @@ export function RegistrationPanel({ slug, title, price, options, modes }: Props)
     startCouponTransition(async () => {
       const result = await previewCoupon(code, slug, selected);
       if (result.ok) {
+        resetUpsell();
         setCouponApplied(result);
         setCouponError(null);
         track("coupon_applied", { slug, code: result.code });
@@ -202,6 +244,7 @@ export function RegistrationPanel({ slug, title, price, options, modes }: Props)
   function selectOption(opt: PriceOption) {
     setSelected(opt.label);
     setError(null);
+    if (opt.label !== selected) resetUpsell();
     if (couponApplied) clearCoupon();
     const kind = modes?.find((m) => m.label === opt.label)?.kind;
     track("attendance_selected", { slug, attendance: kind, price: opt.price });
@@ -213,6 +256,40 @@ export function RegistrationPanel({ slug, title, price, options, modes }: Props)
       return;
     }
     setError(null);
+
+    // Customer already added the recommended course: pay for the bundle.
+    if (upsell && upsellAccepted) {
+      payBundle();
+      return;
+    }
+
+    // First click of this attempt: check (server-side) for a checkout offer.
+    if (!upsellChecked) {
+      startTransition(async () => {
+        let offer: UpsellOffer | null = null;
+        try {
+          offer = await getUpsellOffer(slug, selected, couponApplied?.code ?? null);
+        } catch {
+          offer = null; // network hiccup: never block the original registration
+        }
+        setUpsellChecked(true);
+        if (offer) {
+          setUpsell(offer);
+          setUpsellAccepted(false);
+          setUpsellError(null);
+          setUpsellOpen(true);
+          logUpsell("displayed", offer);
+        } else {
+          startCheckout();
+        }
+      });
+      return;
+    }
+    startCheckout();
+  }
+
+  function startCheckout() {
+    if (activePrice == null) return;
     track("registration_started", {
       slug,
       attendance: selectedMode?.kind,
@@ -236,11 +313,67 @@ export function RegistrationPanel({ slug, title, price, options, modes }: Props)
     });
   }
 
+  function acceptUpsell() {
+    if (!upsell) return;
+    setUpsellAccepted(true);
+    setUpsellError(null);
+    logUpsell("accepted", upsell);
+  }
+
+  function removeUpsell() {
+    if (!upsell) return;
+    setUpsellAccepted(false);
+    setUpsellError(null);
+    logUpsell("removed", upsell);
+  }
+
+  function declineUpsell() {
+    if (!upsell) return;
+    logUpsell("declined", upsell);
+    setUpsellAccepted(false);
+    setUpsellOpen(false);
+    startCheckout();
+  }
+
+  function payBundle() {
+    const offer = upsell;
+    if (!offer) return;
+    setUpsellError(null);
+    startTransition(async () => {
+      track("upsell_checkout_started", { slug, campaign: offer.campaignId, price: offer.quote.newSubtotal });
+      // Same pattern as the single-course checkout: on success the server
+      // action redirects to Stripe; otherwise it returns an error to show.
+      const result = await createBundleCheckout(
+        slug,
+        selected,
+        offer.campaignId,
+        attemptId(),
+        readUtm(),
+        couponApplied?.code ?? null
+      );
+      if (result && "error" in result) {
+        if (result.expired) {
+          // Offer ended between showing and paying: fall back to the original order.
+          setUpsell(null);
+          setUpsellAccepted(false);
+          setUpsellOpen(false);
+          setError(result.error);
+        } else {
+          setUpsellError(result.error);
+          if (!upsellOpen) setError(result.error);
+        }
+      }
+    });
+  }
+
   function scrollToPanel() {
     panelRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
   }
 
-  const ctaLabel = options
+  const bundleOn = Boolean(upsell && upsellAccepted);
+  const ctaLabel = bundleOn
+    ? `Continue to secure payment — $${formatCAD(upsell!.quote.total)}`
+    : options
     ? selected
       ? `Register for ${selected}`
       : "Select an attendance option above"
@@ -381,15 +514,37 @@ export function RegistrationPanel({ slug, title, price, options, modes }: Props)
                 <span className="font-semibold">−${money(couponApplied.discountAmount)} CAD</span>
               </div>
             )}
+            {bundleOn && (
+              <>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[#1a1a2e]/60 min-w-0">
+                    + {upsell!.course.title}{" "}
+                    <button
+                      type="button"
+                      onClick={removeUpsell}
+                      disabled={isPending}
+                      className="text-xs font-semibold underline text-[#1a1a2e]/50 hover:text-[#b91c1c]"
+                    >
+                      Remove
+                    </button>
+                  </span>
+                  <span className="font-semibold text-[#0f2150] shrink-0">${formatCAD(upsell!.quote.addonPrice)} CAD</span>
+                </div>
+                <div className="flex items-center justify-between" style={{ color: "#15803d" }}>
+                  <span>Bundle discount</span>
+                  <span className="font-semibold">−${formatCAD(upsell!.quote.bundleDiscount)} CAD</span>
+                </div>
+              </>
+            )}
             <div className="flex items-center justify-between">
               <span className="text-[#1a1a2e]/60">{TAX_PERCENTAGE}% HST (at checkout)</span>
               <span className="text-[#1a1a2e]/70">
-                ${money(total! - effectivePrice!)} CAD
+                ${bundleOn ? formatCAD(upsell!.quote.tax) : money(total! - effectivePrice!)} CAD
               </span>
             </div>
             <div className="flex items-center justify-between pt-1.5 border-t border-[#e2e8f0] font-bold text-base">
               <span className="text-[#0f2150]">Total</span>
-              <span className="text-[#0f2150]">${money(total!)} CAD</span>
+              <span className="text-[#0f2150]">${bundleOn ? formatCAD(upsell!.quote.total) : money(total!)} CAD</span>
             </div>
           </div>
         )}
@@ -560,6 +715,35 @@ export function RegistrationPanel({ slug, title, price, options, modes }: Props)
           {error}
         </div>
       )}
+
+      {upsell && !upsellAccepted && !upsellOpen && !isPending && (
+        <button
+          type="button"
+          onClick={() => setUpsellOpen(true)}
+          className="mt-3 w-full text-center text-sm font-semibold underline underline-offset-2"
+          style={{ color: "#15803d" }}
+        >
+          View the exclusive bundle offer: save ${formatCAD(upsell.quote.bundleDiscount)}
+        </button>
+      )}
+
+      {mounted &&
+        upsell &&
+        upsellOpen &&
+        createPortal(
+          <UpsellModal
+            offer={upsell}
+            accepted={upsellAccepted}
+            pending={isPending}
+            error={upsellError}
+            onAccept={acceptUpsell}
+            onRemove={removeUpsell}
+            onDecline={declineUpsell}
+            onPayBundle={payBundle}
+            onClose={() => setUpsellOpen(false)}
+          />,
+          document.body
+        )}
 
       {/* Sticky mobile CTA — hidden once the panel itself is visible so it never covers content */}
       {mounted &&

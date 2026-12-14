@@ -43,3 +43,12 @@ confirm the row appears in the Supabase table and in `/admin/course-requests`.
   automatically when both env vars are present.
 - Dedupe: `save()` normalises the email to lower-case and updates an existing
   `(email, slug)` row in place instead of inserting a duplicate.
+
+## Checkout upsell campaigns
+
+Run `migrations/20261214120000_upsell_campaigns.sql` once (SQL Editor → paste →
+Run). It creates `upsell_campaigns` (edited at `/admin/upsells`) and
+`upsell_events` (displayed / accepted / declined / removed / purchased). Until
+it is applied the site uses the default campaign in `src/lib/upsell.ts`, the
+admin page is read-only, and analytics show completed bundle purchases from
+Stripe only.

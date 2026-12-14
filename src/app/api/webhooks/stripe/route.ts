@@ -6,6 +6,7 @@ import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { buildSponsorshipEmail } from "@/lib/sponsorship-email";
 import { buildConfirmationEmail, formatAddress } from "@/lib/confirmation-email";
 import { buildCouponSummaryBlock, EXTRA_NOTIFY, tallyCouponUses, trackedCodesFor } from "@/lib/coupon-tally";
+import { buildBundleBlock } from "@/lib/upsell-email";
 
 const STAFF_CC = ["ar.movasagh@confidentist.ca", "mahshid.aghania@gmail.com", "admin@canadent.net"];
 
@@ -67,6 +68,11 @@ export async function POST(request: NextRequest) {
       amountTotal,
     });
 
+    // Checkout-upsell bundle: two courses in one payment (see actions/upsell.ts).
+    const md = session.metadata ?? {};
+    const upsellSlug = md.upsell_campaign ? md.upsell_slug ?? null : null;
+    const cents = (v: string | undefined) => Math.round(Number(v ?? 0) * 100);
+
     if (email && slug && title) {
       const isSponsorship = session.metadata?.type === "sponsorship";
       const course = getCourse(slug);
@@ -81,6 +87,22 @@ export async function POST(request: NextRequest) {
         couponCode: usedCode,
         couponLabel: session.metadata?.coupon_label ?? null,
         couponDiscountCad: session.metadata?.coupon_discount_cad ?? null,
+        bundleHtml: upsellSlug
+          ? buildBundleBlock({
+              addon: getCourse(upsellSlug),
+              addonTitle: md.upsell_title ?? upsellSlug,
+              addonAttendance: md.upsell_attendance ?? null,
+              triggerTitle: md.trigger_title ?? course?.title ?? slug,
+              triggerPriceCad: md.trigger_price_cad ?? "",
+              addonPriceCad: md.addon_price_cad ?? "",
+              combinedSubtotalCad: md.combined_subtotal_cad ?? "",
+              bundleDiscountCad: md.bundle_discount_cad ?? "",
+              couponDiscountCad: md.coupon_discount_cad ?? null,
+              amountSubtotal,
+              amountTax,
+              amountTotal,
+            })
+          : null,
       };
 
       // Courses with their own discount codes (e.g. CANACLONY / CANA50) send
@@ -138,27 +160,73 @@ export async function POST(request: NextRequest) {
       for (const [k, v] of Object.entries(session.metadata ?? {})) {
         if (/^utm_[a-z]+$/.test(k) && typeof v === "string") utm[k] = v;
       }
-      const { error: dbError } = await supabase.from("registrations").upsert(
-        {
-          course_slug: slug,
-          course_title: title,
-          attendance,
-          student_name: name ?? null,
-          student_email: email,
-          student_phone: phone,
-          amount_total_cents: amountTotal,
-          currency: session.currency ?? "cad",
-          stripe_session_id: session.id,
-          stripe_payment_intent:
-            typeof session.payment_intent === "string" ? session.payment_intent : null,
-          utm,
-        },
-        { onConflict: "stripe_session_id" }
-      );
+      const paymentIntent =
+        typeof session.payment_intent === "string" ? session.payment_intent : null;
+      const base = {
+        student_name: name ?? null,
+        student_email: email,
+        student_phone: phone,
+        currency: session.currency ?? "cad",
+        stripe_payment_intent: paymentIntent,
+        utm,
+      };
+      // One row per course. A bundle order gets a second row whose session id
+      // carries a "#addon" suffix, so both stay idempotent on stripe_session_id.
+      const withTax = (preTaxCents: number) => preTaxCents + Math.round((preTaxCents * 13) / 100);
+      const rows = upsellSlug
+        ? [
+            {
+              ...base,
+              course_slug: slug,
+              course_title: md.trigger_title ?? title,
+              attendance,
+              amount_total_cents: withTax(cents(md.trigger_line_cad)),
+              stripe_session_id: session.id,
+            },
+            {
+              ...base,
+              course_slug: upsellSlug,
+              course_title: md.upsell_title ?? upsellSlug,
+              attendance: md.upsell_attendance ?? null,
+              amount_total_cents: amountTotal - withTax(cents(md.trigger_line_cad)),
+              stripe_session_id: `${session.id}#addon`,
+            },
+          ]
+        : [
+            {
+              ...base,
+              course_slug: slug,
+              course_title: title,
+              attendance,
+              amount_total_cents: amountTotal,
+              stripe_session_id: session.id,
+            },
+          ];
+      const { error: dbError } = await supabase
+        .from("registrations")
+        .upsert(rows, { onConflict: "stripe_session_id" });
       if (dbError) {
         console.error("[webhook] Supabase insert error:", dbError.message);
       } else {
         console.log("[webhook] Registration saved:", session.id);
+      }
+
+      if (upsellSlug && md.upsell_campaign) {
+        const { error: evError } = await supabase.from("upsell_events").insert({
+          campaign_id: md.upsell_campaign,
+          event: "purchased",
+          attempt_id: md.upsell_attempt ?? null,
+          trigger_slug: slug,
+          recommended_slug: upsellSlug,
+          addon_revenue_cents: cents(md.addon_line_cad),
+          discount_cents: cents(md.bundle_discount_cad),
+          order_total_cents: amountTotal,
+          stripe_session_id: session.id,
+        });
+        // 23505 = already recorded (webhook retry); anything else is worth a log.
+        if (evError && evError.code !== "23505") {
+          console.error("[webhook] Upsell event insert error:", evError.message);
+        }
       }
     }
   }
