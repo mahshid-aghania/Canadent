@@ -180,9 +180,14 @@ export default function ProfessionalGrowthBundlePage() {
                   Save ${money(SAVINGS)}
                 </span>
               </div>
-              <p className="text-white/55 text-sm mb-8">
+              <p className={`text-white/55 text-sm ${expired ? "mb-8" : "mb-3"}`}>
                 {TAX_SUFFIX} · Four educational events · One single payment
               </p>
+              {!expired && (
+                <p className="text-sm font-semibold mb-8" style={{ color: "#c9a84c" }}>
+                  Limited-time offer: this discount is only available until the end of the year (December 31, 2026).
+                </p>
+              )}
 
               <div className="flex flex-wrap items-center gap-3">
                 <a href="#register" className="btn-primary">
