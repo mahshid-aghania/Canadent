@@ -221,9 +221,9 @@ export const courses: Course[] = [
     navLabel: "The Mindful Dental Leader",
     subtitle: "Practical strategies to protect your team, your energy, and your practice",
     instructor: "Dr. Mahrukh Khwaja",
-    price: 99,
+    price: 149,
     originalPrice: 200,
-    priceOptions: [{ label: "Online Attendance", price: 99, originalPrice: 200 }],
+    priceOptions: [{ label: "Online Attendance", price: 149, originalPrice: 200 }],
     date: "Sunday, February 21, 2027",
     time: "11:00 AM – 12:30 PM",
     duration: "90 minutes",
@@ -248,7 +248,7 @@ export const courses: Course[] = [
 <p><strong>Format</strong></p>
 <p>Live online webinar via Zoom</p>
 <p><strong>Early-bird registration</strong></p>
-<p>CAD $99</p>
+<p>CAD $149</p>
 <p><strong>Regular registration</strong></p>
 <p>CAD $200</p>
 <p><strong>Who should attend</strong></p>
