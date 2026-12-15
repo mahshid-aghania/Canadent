@@ -20,8 +20,6 @@ export type Course = {
   format?: string;
   image?: string;
   posterImage?: string;
-  /** Show the hero poster (image) much larger on the course page. */
-  largePoster?: boolean;
   instructorPhoto?: string;
   /**
    * External registration URL. When set, the course is registered off-site
@@ -93,7 +91,6 @@ export const courses: Course[] = [
     category: "Practice Management",
     format: "Hybrid (In-Person / Online)",
     image: "/course-things-i-wish-series-02.jpg",
-    largePoster: true,
     description:
       "Starting a dental career in Canada involves much more than clinical knowledge. New dentists must learn how dental offices operate, how associates are compensated, how to communicate with patients and team members, and how to manage the professional and financial responsibilities that come with practice.\n\nDesigned for newly licensed dentists and internationally trained dentists entering Canadian practice, this practical course provides an overview of the real-world situations dentists commonly encounter during the early stages of their careers. Dr. Fatemeh Hosseinkhani draws on her experience as an associate dentist, practice owner, educator, and internationally trained dentist to share lessons that are rarely covered in dental school or licensing preparation programs.\n\nParticipants will explore the structure of dental practice in Ontario, the responsibilities of different team members, associate agreements, office culture, insurance and billing, patient communication, informed consent, record keeping, referrals, and professional boundaries. The course also addresses how to recognize the right workplace, respond to difficult situations, manage mistakes and complications, and protect personal well-being.\n\nThe session concludes with practical guidance on financial planning, taxes, insurance, debt management, disability protection, and sustainable career development. Real examples and common workplace scenarios will help participants enter practice with clearer expectations and greater confidence.",
     highlights: [
@@ -202,7 +199,6 @@ export const courses: Course[] = [
     category: "Implant Dentistry",
     format: "Hands-On",
     image: "/course-first-scan-final-implant-adibrad-v2.jpg",
-    largePoster: true,
     instructorTitle:
       "Dental Surgeon · Practice limited to periodontics and implant dentistry",
     instructorBio:
@@ -233,7 +229,6 @@ export const courses: Course[] = [
     category: "Practice Management",
     format: "Live Online Webinar",
     image: "/course-mindful-dental-leader-2027-v2.jpg",
-    largePoster: true,
     description:
       "Whether you own a practice or work as an associate, the clinical and emotional demands of dentistry can make it hard to switch off at the end of the day. Dr. Mahrukh Khwaja draws on positive psychology, neuroscience, and mindfulness to help you recognize early signs of burnout, manage daily pressures, and support your dental team. You’ll learn brief mindfulness and self-compassion practices to use between patients, after a difficult appointment, or as you transition home.",
     bodyHtml: `
@@ -290,7 +285,6 @@ export const courses: Course[] = [
     category: "Practice Management",
     format: "In Person",
     image: "/course-financial-masterclass-2027-v4.jpg",
-    largePoster: true,
     instructorTitle: "Financial, Accounting, Tax & Legal Professionals",
     instructorBio:
       "Fahimeh Sarvestani, Financial Agency Owner (Experior Financial Group); Hesam Khasseh, Senior Financial Associate (Experior Financial Group); Keivan Moghtaderizadeh, Business Developer; Azadeh Zahiri, Corporate Accountant; Vahid Yeganeh, Business Lawyer.",
