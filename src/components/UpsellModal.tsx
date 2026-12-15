@@ -1,13 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { AlertCircle, Check, Lock, Sparkles, X } from "lucide-react";
+import { AlertCircle, Check, Lock, X } from "lucide-react";
 import type { UpsellOffer } from "@/lib/upsell";
 import { formatCAD } from "@/lib/upsell-pricing";
 import { TAX_LABEL } from "@/lib/tax";
 
 const GREEN = "#15803d";
-const GREEN_SOFT = "#ecfdf3";
 const NAVY = "#0f2150";
 
 /** Smoothly animates a number toward its target (respects reduced motion). */
@@ -128,8 +127,8 @@ export function UpsellModal({
         isMobilePreview
           ? "rounded-t-[28px] max-h-[640px]"
           : preview
-            ? "rounded-[28px] max-w-[560px] max-h-[760px]"
-            : "rounded-t-[28px] sm:rounded-[28px] sm:max-w-[560px] max-h-[92vh] sm:max-h-[90vh]"
+            ? "rounded-[28px] max-w-[460px] max-h-[760px]"
+            : "rounded-t-[28px] sm:rounded-[28px] sm:max-w-[460px] max-h-[92vh] sm:max-h-[90vh]"
       }`}
       style={{ boxShadow: "0 -8px 40px rgba(15,33,80,0.18), 0 30px 80px rgba(15,33,80,0.28)" }}
     >
@@ -148,31 +147,22 @@ export function UpsellModal({
         <X className="h-4 w-4" />
       </button>
 
-      <div className="px-5 sm:px-7 pt-5 sm:pt-6 pb-4">
-        {/* Header */}
-        <span
-          className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em]"
-          style={{ background: GREEN_SOFT, color: GREEN }}
-        >
-          <Sparkles className="h-3 w-3" aria-hidden="true" />
-          {offer.badge}
-        </span>
-
+      <div className="px-5 sm:px-6 pt-4 sm:pt-5 pb-1">
         {accepted ? (
-          <div className="upsell-fade mt-4 flex items-start gap-3" role="status" aria-live="polite">
-            <span className="upsell-check shrink-0 h-10 w-10 rounded-full flex items-center justify-center" style={{ background: GREEN }}>
+          <div className="upsell-fade flex items-center gap-2.5 pr-10" role="status" aria-live="polite">
+            <span className="upsell-check shrink-0 h-8 w-8 rounded-full flex items-center justify-center" style={{ background: GREEN }}>
               <Check className="h-5 w-5 text-white" strokeWidth={3} aria-hidden="true" />
             </span>
             <div>
-              <h2 id="upsell-title" className="font-heading text-lg sm:text-2xl font-bold leading-snug" style={{ color: NAVY }}>
+              <h2 id="upsell-title" className="font-heading text-lg font-bold leading-snug" style={{ color: NAVY }}>
                 {offer.confirmationTitle}
               </h2>
-              <p id="upsell-message" className="text-sm text-[#1a1a2e]/60 mt-1">{offer.confirmationSubtitle}</p>
+              <p id="upsell-message" className="sr-only">{offer.confirmationSubtitle}</p>
             </div>
           </div>
         ) : (
           <>
-            <h2 id="upsell-title" className="font-heading text-[1.3rem] sm:text-[1.5rem] font-bold leading-tight mt-3 pr-8" style={{ color: NAVY }}>
+            <h2 id="upsell-title" className="font-heading text-lg sm:text-xl font-bold leading-tight pr-10" style={{ color: NAVY }}>
               {offer.headline}
             </h2>
             <p id="upsell-message" className="sr-only">{offer.message}</p>
@@ -181,30 +171,28 @@ export function UpsellModal({
 
         {/* Compact course card */}
         <div
-          className={`mt-4 flex items-center gap-3 rounded-2xl border p-3 transition-colors duration-300 ${accepted ? "upsell-card--on" : ""}`}
+          className={`mt-3 flex items-center gap-3 rounded-2xl border p-2.5 transition-colors duration-300 ${accepted ? "upsell-card--on" : ""}`}
           style={{ borderColor: accepted ? "rgba(21,128,61,0.45)" : "#e6ebf3", background: accepted ? "#fbfefc" : "#fff" }}
         >
           {c.image && (
-            <div className="relative shrink-0 w-[64px] aspect-[4/5] rounded-lg overflow-hidden bg-[#0f2150]">
-              <Image src={c.image} alt={`${c.title} poster`} fill sizes="64px" className="object-cover" />
+            <div className="relative shrink-0 w-[44px] aspect-[4/5] rounded-md overflow-hidden bg-[#0f2150]">
+              <Image src={c.image} alt={`${c.title} poster`} fill sizes="44px" className="object-cover" />
             </div>
           )}
           <div className="min-w-0 flex-1">
             <h3 className="font-heading text-base font-bold leading-snug" style={{ color: NAVY }}>{c.title}</h3>
-            <p className="text-[12.5px] text-[#1a1a2e]/60 mt-0.5">
-              {[c.date, c.ce].filter(Boolean).join(" · ")}
+            <p className="mt-0.5 text-[13px] text-[#1a1a2e]/60">
+              Both courses <span className="line-through text-[#1a1a2e]/40">${formatCAD(q.combinedSubtotal)}</span>{" "}
+              <span className="font-bold tabular-nums" style={{ color: GREEN }}>${formatCAD(accepted ? shownSubtotal : q.newSubtotal)}</span>
+              <span className="whitespace-nowrap"> + {TAX_LABEL}</span>
             </p>
-            <div className="mt-1 flex items-baseline gap-2 text-sm">
-              <span className="line-through text-[#1a1a2e]/40">${formatCAD(c.price)}</span>
-              <span className="font-semibold" style={{ color: GREEN }}>Save {q.effectivePercent}% on both</span>
-            </div>
           </div>
           {accepted && (
             <button
               type="button"
               onClick={onRemove}
               disabled={pending}
-              className="shrink-0 self-start text-xs font-semibold underline underline-offset-2 text-[#1a1a2e]/55 hover:text-[#b91c1c] disabled:opacity-50"
+              className="shrink-0 text-xs font-semibold underline underline-offset-2 text-[#1a1a2e]/55 hover:text-[#b91c1c] disabled:opacity-50"
             >
               Remove
             </button>
@@ -220,19 +208,7 @@ export function UpsellModal({
       </div>
 
       {/* Actions — sticky at the bottom of the sheet */}
-      <div className="sticky bottom-0 bg-white/95 backdrop-blur px-5 sm:px-7 pt-3 pb-5 border-t border-[#eef1f6]">
-        {/* Always-visible savings strip, so the value is never below the fold */}
-        <div className="mb-2.5 flex items-center justify-between gap-3 text-[13px] sm:text-sm" aria-hidden="true">
-          <span className="text-[#1a1a2e]/60">
-            Both courses{" "}
-            <span className="line-through text-[#1a1a2e]/40">${formatCAD(q.combinedSubtotal)}</span>{" "}
-            <span className="font-bold tabular-nums" style={{ color: NAVY }}>${formatCAD(accepted ? shownSubtotal : q.newSubtotal)}</span>
-            <span className="text-[#1a1a2e]/45 whitespace-nowrap"> + {TAX_LABEL}</span>
-          </span>
-          <span className="shrink-0 rounded-full px-2.5 py-1 text-xs font-bold" style={{ background: GREEN_SOFT, color: GREEN }}>
-            Save ${formatCAD(q.bundleDiscount)}
-          </span>
-        </div>
+      <div className="sticky bottom-0 bg-white px-5 sm:px-6 pt-3 pb-4">
         {accepted ? (
           <>
             <button
@@ -263,7 +239,7 @@ export function UpsellModal({
               type="button"
               onClick={onDecline}
               disabled={pending}
-              className="mt-2 w-full rounded-xl px-4 py-2.5 text-sm font-semibold text-[#1a1a2e]/65 hover:text-[#0f2150] hover:bg-[#f3f5f9] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="mt-1 w-full rounded-xl px-4 py-2 text-sm font-semibold text-[#1a1a2e]/65 hover:text-[#0f2150] hover:bg-[#f3f5f9] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {pending && spinner}
               No thanks, continue to payment
