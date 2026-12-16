@@ -125,8 +125,8 @@ export default function PracticeLeadershipBundlePage() {
             </div>
 
             {/* Poster pair */}
-            <div className="relative mx-auto w-full max-w-[520px]">
-              <div className="grid grid-cols-2 gap-4 sm:gap-5">
+            <div className="relative mx-auto w-full max-w-[600px]">
+              <div className="grid grid-cols-2 gap-4 sm:gap-5 items-start">
                 {events.map((e, i) => (
                   <div
                     key={e.number}
@@ -145,7 +145,7 @@ export default function PracticeLeadershipBundlePage() {
                         height={1350}
                         priority
                         className="block w-full h-auto"
-                        sizes="(max-width: 1024px) 45vw, 250px"
+                        sizes="(max-width: 1024px) 50vw, 300px"
                       />
                     )}
                     <span
@@ -174,7 +174,7 @@ export default function PracticeLeadershipBundlePage() {
 
           <div className="space-y-6">
             {events.map((e, i) => (
-              <article key={e.number} className="card overflow-hidden grid grid-cols-1 md:grid-cols-[260px_1fr]">
+              <article key={e.number} className="card overflow-hidden grid grid-cols-1 md:grid-cols-[360px_1fr] lg:grid-cols-[480px_1fr] xl:grid-cols-[560px_1fr]">
                 <div className="relative w-full" style={{ background: "#0f2150" }}>
                   {e.image && (
                     <Image
@@ -183,7 +183,7 @@ export default function PracticeLeadershipBundlePage() {
                       width={1080}
                       height={1350}
                       className="block w-full h-auto"
-                      sizes="(max-width: 768px) 100vw, 260px"
+                      sizes="(max-width: 768px) 100vw, 560px"
                     />
                   )}
                 </div>
