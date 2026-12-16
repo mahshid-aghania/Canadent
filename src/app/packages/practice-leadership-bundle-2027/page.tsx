@@ -132,7 +132,6 @@ export default function PracticeLeadershipBundlePage() {
                     key={e.number}
                     className={`relative rounded-2xl overflow-hidden ${i % 2 === 1 ? "translate-y-6" : ""}`}
                     style={{
-                      aspectRatio: "4 / 5",
                       background: "#0f2150",
                       boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
                       border: "1px solid rgba(255,255,255,0.12)",
@@ -142,9 +141,10 @@ export default function PracticeLeadershipBundlePage() {
                       <Image
                         src={e.image}
                         alt={`${e.title} poster`}
-                        fill
+                        width={1080}
+                        height={1350}
                         priority
-                        className="object-cover"
+                        className="block w-full h-auto"
                         sizes="(max-width: 1024px) 45vw, 250px"
                       />
                     )}
@@ -175,13 +175,14 @@ export default function PracticeLeadershipBundlePage() {
           <div className="space-y-6">
             {events.map((e, i) => (
               <article key={e.number} className="card overflow-hidden grid grid-cols-1 md:grid-cols-[260px_1fr]">
-                <div className="relative w-full md:h-full" style={{ aspectRatio: "4 / 5", background: "#0f2150" }}>
+                <div className="relative w-full" style={{ background: "#0f2150" }}>
                   {e.image && (
                     <Image
                       src={e.image}
                       alt={`${e.title} poster`}
-                      fill
-                      className="object-cover"
+                      width={1080}
+                      height={1350}
+                      className="block w-full h-auto"
                       sizes="(max-width: 768px) 100vw, 260px"
                     />
                   )}
