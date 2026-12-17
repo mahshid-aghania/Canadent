@@ -127,7 +127,7 @@ export default function PracticeLeadershipBundlePage() {
             </div>
 
             {/* Poster pair */}
-            <div className="relative mx-auto w-full max-w-[660px]">
+            <div className="relative mx-auto w-full max-w-[660px] lg:mx-0 lg:max-w-none min-[1340px]:w-[calc(100%+1.5rem)] min-[1420px]:w-[calc(100%+3.5rem)]">
               <div className="flex items-start gap-4">
                 {events.map((e) => (
                   <div
@@ -149,7 +149,7 @@ export default function PracticeLeadershipBundlePage() {
                         height={Math.round(1080 / e.posterRatio)}
                         priority
                         className="block w-full h-auto"
-                        sizes="(max-width: 1024px) 50vw, 330px"
+                        sizes="(max-width: 1024px) 50vw, 360px"
                       />
                     )}
                     <span
