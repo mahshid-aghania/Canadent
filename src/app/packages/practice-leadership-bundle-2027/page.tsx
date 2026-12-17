@@ -56,6 +56,8 @@ export default function PracticeLeadershipBundlePage() {
       time: course?.time ?? null,
       format: course?.format ?? null,
       ce: course?.ceCredits ?? null,
+      // Poster width / height (Mindful poster is 3:4, the others 4:5).
+      posterRatio: c.image?.includes("mindful-dental-leader") ? 3 / 4 : 4 / 5,
     };
   });
 
@@ -78,7 +80,7 @@ export default function PracticeLeadershipBundlePage() {
             <span className="text-white">2027 Practice &amp; Leadership Bundle</span>
           </nav>
 
-          <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-12 lg:gap-10 items-center">
             <div>
               <span
                 className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-bold tracking-wider uppercase mb-6"
@@ -125,13 +127,15 @@ export default function PracticeLeadershipBundlePage() {
             </div>
 
             {/* Poster pair */}
-            <div className="relative mx-auto w-full max-w-[600px]">
-              <div className="grid grid-cols-2 gap-4 sm:gap-5 items-start">
-                {events.map((e, i) => (
+            <div className="relative mx-auto w-full max-w-[660px]">
+              <div className="flex items-start gap-4">
+                {events.map((e) => (
                   <div
                     key={e.number}
-                    className={`relative rounded-2xl overflow-hidden ${i % 2 === 1 ? "translate-y-6" : ""}`}
+                    className="relative min-w-0 rounded-2xl overflow-hidden"
                     style={{
+                      // Widths proportional to each poster's aspect ratio, so both share one height.
+                      flex: `${e.posterRatio} 1 0%`,
                       background: "#0f2150",
                       boxShadow: "0 24px 60px rgba(0,0,0,0.45)",
                       border: "1px solid rgba(255,255,255,0.12)",
@@ -142,10 +146,10 @@ export default function PracticeLeadershipBundlePage() {
                         src={e.image}
                         alt={`${e.title} poster`}
                         width={1080}
-                        height={1350}
+                        height={Math.round(1080 / e.posterRatio)}
                         priority
                         className="block w-full h-auto"
-                        sizes="(max-width: 1024px) 50vw, 300px"
+                        sizes="(max-width: 1024px) 50vw, 330px"
                       />
                     )}
                     <span
