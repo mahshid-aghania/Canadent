@@ -191,7 +191,7 @@ export const growthBundle2027: CoursePackage = {
       slug: "where-should-canadian-dentists-invest-2027",
       title: "Building a Stronger Dental Practice",
       instructor: "Wealth | Law | Tax · Multidisciplinary panel",
-      image: "/course-financial-masterclass-2027-v4.jpg",
+      image: "/course-financial-masterclass-2027-v5.jpg",
       summary:
         "Discover how business consulting, financial planning, insurance, taxation, and legal strategies work together to build a stronger and more financially sustainable dental practice. Benefit from multidisciplinary expertise, real-world case analysis, and practical insights into everyday business decisions.",
       allocationCAD: 99,
@@ -251,7 +251,7 @@ export const practiceLeadershipBundle2027: CoursePackage = {
       slug: "where-should-canadian-dentists-invest-2027",
       title: "Building a Stronger Dental Practice",
       instructor: "Wealth | Law | Tax · Multidisciplinary panel",
-      image: "/course-financial-masterclass-2027-v4.jpg",
+      image: "/course-financial-masterclass-2027-v5.jpg",
       summary:
         "Discover how business consulting, financial planning, insurance, taxation, and legal strategies work together to build a stronger and more financially sustainable dental practice. Benefit from multidisciplinary expertise, real-world case analysis, and practical insights into everyday business decisions.",
       allocationCAD: 80,

@@ -284,7 +284,7 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Practice Management",
     format: "In Person",
-    image: "/course-financial-masterclass-2027-v4.jpg",
+    image: "/course-financial-masterclass-2027-v5.jpg",
     instructorTitle: "Financial, Accounting, Tax & Legal Professionals",
     instructorBio:
       "Fahimeh Sarvestani, Financial Agency Owner (Experior Financial Group); Hesam Khasseh, Senior Financial Associate (Experior Financial Group); Keivan Moghtaderizadeh, Business Developer; Azadeh Zahiri, Corporate Accountant; Vahid Yeganeh, Business Lawyer.",
