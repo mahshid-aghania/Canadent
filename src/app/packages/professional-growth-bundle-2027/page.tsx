@@ -28,7 +28,7 @@ const pkg = growthBundle2027;
 const REGULAR = pkg.regularCAD ?? pkg.totalCAD;
 const SAVINGS = REGULAR - pkg.totalCAD;
 const SAVINGS_PCT = Math.floor((SAVINGS / REGULAR) * 100);
-const OG_IMAGE = "/course-financial-masterclass-2027-v4.jpg";
+const OG_IMAGE = "/course-financial-masterclass-2027-v5.jpg";
 
 function money(n: number) {
   return n.toLocaleString("en-CA", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
