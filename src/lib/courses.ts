@@ -182,9 +182,9 @@ export const courses: Course[] = [
   {
     slug: "first-scan-to-final-implant-placement",
     comingSoon: true,
-    title: "From First Scan to Final Implant Placement",
-    navLabel: "From First Scan to Final Implant Placement",
-    subtitle: "Hands-On Full-Arch Implant Training with Dr. Mehdi Adibrad",
+    title: "Immediate Implant Placement in the Esthetic Zone",
+    navLabel: "Immediate Implant Placement (Hands-On)",
+    subtitle: "Hands-On Course with Dr. Mehdi Adibrad",
     instructor: "Dr. Mehdi Adibrad",
     price: null,
     date: "Sunday, June 20, 2027",
@@ -203,7 +203,7 @@ export const courses: Course[] = [
     instructorBio:
       "Dr. Mehdi Adibrad is a dental surgeon whose practice is limited to periodontics and implant dentistry. He holds a Master of Science in Periodontics and Implantology.",
     description:
-      "From First Scan to Final Implant Placement is a full-day, hands-on full-arch implant training with Dr. Mehdi Adibrad.\n\nSunday, June 20, 2027 · 9:30 AM – 5:30 PM · 7 CE Credits.\n\nThe registration fee will be announced soon.",
+      "Immediate Implant Placement in the Esthetic Zone is a full-day, hands-on course with Dr. Mehdi Adibrad, a dental surgeon whose practice is limited to periodontics and implant dentistry.\n\nImmediate implant placement in the esthetic zone can shorten treatment time and help preserve the surrounding tissues, but it also carries specific risks that dentists should understand before recommending or performing it. This in-person training at CanaDent Education Center in North York gives participants hands-on practice with the procedure.\n\nSunday, June 20, 2027 · 9:30 AM – 5:30 PM · 7 CE Credits.\n\nThe registration fee will be announced soon.",
     calendar: {
       startUtc: "2027-06-20T13:30:00Z",
       endUtc: "2027-06-20T21:30:00Z",
