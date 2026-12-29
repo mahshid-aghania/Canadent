@@ -73,7 +73,6 @@ export type Course = {
 export const courses: Course[] = [
   {
     slug: "things-i-wish-someone-had-told-me-series-02",
-    comingSoon: true,
     title: "Things I Wish Someone Had Told Me – Series 02",
     subtitle: "A New Dentist's Guide to the Real World",
     instructor: "Dr. Fatemeh Hosseinkhani",
