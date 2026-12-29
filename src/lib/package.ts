@@ -224,7 +224,7 @@ export const growthBundle2027: CoursePackage = {
       slug: "first-scan-to-final-implant-placement",
       title: "From First Scan to Final Implant Placement",
       instructor: "Dr. Mehdi Adibrad · Hands-On Full-Arch Implant Training",
-      image: "/course-first-scan-final-implant-adibrad-v2.jpg",
+      image: "/course-implant-adibrad-june-2027-v3.jpg",
       summary:
         "Take your implant dentistry skills to the next level through practical, hands-on training covering the full-arch implant workflow, from initial digital scanning to final implant placement.",
       allocationCAD: 1351,

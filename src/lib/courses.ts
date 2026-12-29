@@ -197,7 +197,7 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Implant Dentistry",
     format: "Hands-On",
-    image: "/course-first-scan-final-implant-adibrad-v2.jpg",
+    image: "/course-implant-adibrad-june-2027-v3.jpg",
     instructorTitle:
       "Dental Surgeon · Practice limited to periodontics and implant dentistry",
     instructorBio:
