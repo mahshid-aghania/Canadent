@@ -272,6 +272,54 @@ export const practiceLeadershipBundle2027: CoursePackage = {
   ],
 };
 
+// ── Elevate Your Dental Practice in 2027 (three-course bundle) ──────────────
+// Three January–March 2027 events for $749 CAD (tax-exclusive; $847 bought
+// individually: $99 + $149 + $599 in-person). Shared by direct link only, like
+// the other 2027 bundles.
+export const elevateBundle2027: CoursePackage = {
+  slug: "elevate-your-dental-practice-2027",
+  route: "/packages/elevate-your-dental-practice-2027",
+  title: "Elevate Your Dental Practice in 2027",
+  eyebrow: "Bundle & Save",
+  totalCAD: 749,
+  regularCAD: 847,
+  productName: "CANADENT Elevate Your Dental Practice in 2027 Bundle",
+  courses: [
+    {
+      slug: "where-should-canadian-dentists-invest-2027",
+      title: "Building a Stronger Dental Practice",
+      instructor:
+        "Fahimeh Sarvestani (Finance), Hesam Khasseh (Finance), Keivan Moghtaderizadeh (Business), Azadeh Zahiri (Accounting) & Vahid Yeganeh (Law)",
+      image: "/course-financial-masterclass-2027-v5.jpg",
+      summary:
+        "Investment, tax planning, legal strategies and practice profitability for Canadian dentists.",
+      allocationCAD: 88,
+      href: "/courses/where-should-canadian-dentists-invest-2027",
+      confirmed: true,
+    },
+    {
+      slug: "the-mindful-dental-leader",
+      title: "The Mindful Dental Leader",
+      instructor: "Dr. Mahrukh Khwaja",
+      image: "/course-mindful-dental-leader-2027-v2.jpg",
+      summary: "Recognize burnout, manage stress and build a more resilient dental team.",
+      allocationCAD: 132,
+      href: "/courses/the-mindful-dental-leader",
+      confirmed: true,
+    },
+    {
+      slug: "daily-unique-orthodontic-techniques",
+      title: "Daily and Unique Orthodontic Techniques for Prosthodontics",
+      instructor: "Dr. John C. Voudouris",
+      image: "/course-orthodontic-prosthodontics-poster.jpeg",
+      summary: "Clear aligner biomechanics, digital planning and practical demonstrations.",
+      allocationCAD: 529,
+      href: "/courses/daily-unique-orthodontic-techniques",
+      confirmed: true,
+    },
+  ],
+};
+
 /** True once a time-limited bundle's offer has ended. */
 export function isOfferExpired(pkg: CoursePackage, now: Date = new Date()): boolean {
   return Boolean(pkg.offerEndsISO && now.getTime() > Date.parse(pkg.offerEndsISO));
@@ -283,6 +331,7 @@ export const coursePackages: CoursePackage[] = [
   fourCoursePackage,
   growthBundle2027,
   practiceLeadershipBundle2027,
+  elevateBundle2027,
 ];
 
 /** Find a bundle by its slug (used by the server checkout action). */
