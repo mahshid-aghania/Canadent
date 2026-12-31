@@ -131,6 +131,27 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* AGD PACE approval statement (required wording, keep verbatim) */}
+      <div className="max-w-7xl mx-auto px-4 pb-10">
+        <div className="mx-auto w-fit max-w-full rounded-lg bg-white px-5 py-4 flex flex-col sm:flex-row items-center gap-5">
+          <Image
+            src="/pace-approval-logo.png"
+            alt="PACE – Academy of General Dentistry Program Approval for Continuing Education"
+            width={504}
+            height={264}
+            className="w-[168px] h-auto shrink-0"
+          />
+          <p className="text-sm leading-snug text-black text-center sm:text-left">
+            Canadent Education Centre Corp.<br />
+            Nationally Approved PACE Program Provider for FAGD/MAGD credit.<br />
+            Approval does not imply acceptance by<br className="hidden sm:inline" />{" "}
+            any regulatory authority or AGD endorsement.<br />
+            12/1/2026 to 11/30/2029.<br />
+            Provider ID# 401523
+          </p>
+        </div>
+      </div>
+
       {/* Bottom bar */}
       <div
         className="border-t px-4 py-5 text-center text-xs text-white/40"
