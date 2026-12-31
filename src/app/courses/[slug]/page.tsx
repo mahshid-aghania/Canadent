@@ -159,7 +159,7 @@ export default async function CourseDetailPage({ params, searchParams }: Props) 
             </div>
 
             {course.image && (
-              <div className={`w-full mx-auto lg:mx-0 shrink-0 max-w-[560px] lg:w-[500px] xl:w-[560px]`}>
+              <div className={`w-full mx-auto lg:mx-0 shrink-0 ${course.imageRatio ? "max-w-[450px] lg:w-[400px] xl:w-[450px]" : "max-w-[560px] lg:w-[500px] xl:w-[560px]"}`}>
                 {course.externalUrl ? (
                   <a
                     href={course.externalUrl}
@@ -167,12 +167,12 @@ export default async function CourseDetailPage({ params, searchParams }: Props) 
                     rel="noopener noreferrer"
                     aria-label={`Register for ${course.title}`}
                     className="block relative w-full rounded-2xl overflow-hidden transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#c9a84c] focus-visible:ring-offset-2"
-                    style={{ paddingBottom: "125%", background: "#0f2150", boxShadow: "0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,168,76,0.25)" }}
+                    style={{ aspectRatio: course.imageRatio ?? "4 / 5", background: "#0f2150", boxShadow: "0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,168,76,0.25)" }}
                   >
                     <Image src={course.image} alt={`${course.title} course poster`} fill priority className="object-contain z-10" sizes="(max-width: 1024px) 100vw, 560px" />
                   </a>
                 ) : (
-                  <div className="relative w-full rounded-2xl overflow-hidden" style={{ paddingBottom: "125%", background: "#0f2150", boxShadow: "0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,168,76,0.25)" }}>
+                  <div className="relative w-full rounded-2xl overflow-hidden" style={{ aspectRatio: course.imageRatio ?? "4 / 5", background: "#0f2150", boxShadow: "0 32px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(201,168,76,0.25)" }}>
                     <Image src={course.image} alt={`${course.title} course poster`} fill priority className="object-contain z-10" sizes="(max-width: 1024px) 100vw, 560px" />
                   </div>
                 )}

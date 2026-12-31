@@ -19,6 +19,8 @@ export type Course = {
   category: string;
   format?: string;
   image?: string;
+  /** Poster shape as a CSS aspect-ratio, for posters that are not the usual 4:5. */
+  imageRatio?: "9 / 16";
   posterImage?: string;
   instructorPhoto?: string;
   /**
@@ -89,7 +91,8 @@ export const courses: Course[] = [
     status: "available",
     category: "Practice Management",
     format: "Hybrid (In-Person / Online)",
-    image: "/course-things-i-wish-series-02-v2.jpg",
+    image: "/course-things-i-wish-series-02-v3.jpg",
+    imageRatio: "9 / 16",
     description:
       "Starting a dental career in Canada involves much more than clinical knowledge. New dentists must learn how dental offices operate, how associates are compensated, how to communicate with patients and team members, and how to manage the professional and financial responsibilities that come with practice.\n\nDesigned for newly licensed dentists and internationally trained dentists entering Canadian practice, this practical course provides an overview of the real-world situations dentists commonly encounter during the early stages of their careers. Dr. Fatemeh Hosseinkhani draws on her experience as an associate dentist, practice owner, educator, and internationally trained dentist to share lessons that are rarely covered in dental school or licensing preparation programs.\n\nParticipants will explore the structure of dental practice in Ontario, the responsibilities of different team members, associate agreements, office culture, insurance and billing, patient communication, informed consent, record keeping, referrals, and professional boundaries. The course also addresses how to recognize the right workplace, respond to difficult situations, manage mistakes and complications, and protect personal well-being.\n\nThe session concludes with practical guidance on financial planning, taxes, insurance, debt management, disability protection, and sustainable career development. Real examples and common workplace scenarios will help participants enter practice with clearer expectations and greater confidence.",
     highlights: [
