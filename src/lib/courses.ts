@@ -20,7 +20,7 @@ export type Course = {
   format?: string;
   image?: string;
   /** Poster shape as a CSS aspect-ratio, for posters that are not the usual 4:5. */
-  imageRatio?: "9 / 16";
+  imageRatio?: "9 / 16" | "3 / 4";
   posterImage?: string;
   instructorPhoto?: string;
   /**
@@ -200,7 +200,7 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Implant Dentistry",
     format: "Hands-On",
-    image: "/course-implant-adibrad-june-2027-v3.jpg",
+    image: "/course-implant-adibrad-june-2027-v4.jpg",
     instructorTitle:
       "Dental Surgeon · Practice limited to periodontics and implant dentistry",
     instructorBio:
@@ -230,7 +230,8 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Practice Management",
     format: "Live Online Webinar",
-    image: "/course-mindful-dental-leader-2027-v2.jpg",
+    image: "/course-mindful-dental-leader-2027-v3.jpg",
+    imageRatio: "3 / 4",
     description:
       "Whether you own a practice or work as an associate, the clinical and emotional demands of dentistry can make it hard to switch off at the end of the day. Dr. Mahrukh Khwaja draws on positive psychology, neuroscience, and mindfulness to help you recognize early signs of burnout, manage daily pressures, and support your dental team. You’ll learn brief mindfulness and self-compassion practices to use between patients, after a difficult appointment, or as you transition home.",
     bodyHtml: `
@@ -286,7 +287,7 @@ export const courses: Course[] = [
     status: "upcoming",
     category: "Practice Management",
     format: "In Person",
-    image: "/course-financial-masterclass-2027-v5.jpg",
+    image: "/course-financial-masterclass-2027-v6.jpg",
     instructorTitle: "Financial, Accounting, Tax & Legal Professionals",
     instructorBio:
       "Fahimeh Sarvestani, Financial Agency Owner (Experior Financial Group); Hesam Khasseh, Senior Financial Associate (Experior Financial Group); Keivan Moghtaderizadeh, Business Developer; Azadeh Zahiri, Corporate Accountant; Vahid Yeganeh, Business Lawyer.",

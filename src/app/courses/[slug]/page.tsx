@@ -159,7 +159,7 @@ export default async function CourseDetailPage({ params, searchParams }: Props) 
             </div>
 
             {course.image && (
-              <div className={`w-full mx-auto lg:mx-0 shrink-0 ${course.imageRatio ? "max-w-[450px] lg:w-[400px] xl:w-[450px]" : "max-w-[560px] lg:w-[500px] xl:w-[560px]"}`}>
+              <div className={`w-full mx-auto lg:mx-0 shrink-0 ${course.imageRatio === "9 / 16" ? "max-w-[450px] lg:w-[400px] xl:w-[450px]" : "max-w-[560px] lg:w-[500px] xl:w-[560px]"}`}>
                 {course.externalUrl ? (
                   <a
                     href={course.externalUrl}
