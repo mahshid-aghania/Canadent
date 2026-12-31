@@ -74,7 +74,7 @@ const orthodonticCourse: PackageCourse = {
   slug: "daily-unique-orthodontic-techniques",
   title: "Daily and Unique Orthodontic Techniques for Prosthodontics",
   instructor: "Dr. John C. Voudouris, DDS, D.Ortho, MSc.(D)",
-  image: "/course-orthodontic-prosthodontics-poster.jpeg",
+  image: "/course-orthodontic-prosthodontics-2027-v2.jpg",
   summary:
     "A clinical blueprint for advanced clear-aligner therapy — covering evidence-based biomechanics, the JV Supercorrection Rx, digital treatment planning, and modern auxiliaries for predictable, efficient outcomes across complex orthodontic and interdisciplinary prosthodontic cases.",
   allocationCAD: 300,
@@ -213,7 +213,7 @@ export const growthBundle2027: CoursePackage = {
       slug: "daily-unique-orthodontic-techniques",
       title: "Daily and Unique Orthodontic Techniques for Prosthodontics",
       instructor: "Dr. John C. Voudouris",
-      image: "/course-orthodontic-prosthodontics-poster.jpeg",
+      image: "/course-orthodontic-prosthodontics-2027-v2.jpg",
       summary:
         "Explore advanced orthodontic techniques, aligner supercorrection, rapid Class II distalization, and practical clinical strategies to enhance treatment efficiency and predictability.",
       allocationCAD: 450,
@@ -311,7 +311,7 @@ export const elevateBundle2027: CoursePackage = {
       slug: "daily-unique-orthodontic-techniques",
       title: "Daily and Unique Orthodontic Techniques for Prosthodontics",
       instructor: "Dr. John C. Voudouris",
-      image: "/course-orthodontic-prosthodontics-poster.jpeg",
+      image: "/course-orthodontic-prosthodontics-2027-v2.jpg",
       summary: "Clear aligner biomechanics, digital planning and practical demonstrations.",
       allocationCAD: 529,
       href: "/courses/daily-unique-orthodontic-techniques",
