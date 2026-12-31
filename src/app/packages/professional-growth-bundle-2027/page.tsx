@@ -28,7 +28,7 @@ const pkg = growthBundle2027;
 const REGULAR = pkg.regularCAD ?? pkg.totalCAD;
 const SAVINGS = REGULAR - pkg.totalCAD;
 const SAVINGS_PCT = Math.floor((SAVINGS / REGULAR) * 100);
-const OG_IMAGE = "/course-financial-masterclass-2027-v5.jpg";
+const OG_IMAGE = "/course-financial-masterclass-2027-v6.jpg";
 
 function money(n: number) {
   return n.toLocaleString("en-CA", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
@@ -217,7 +217,7 @@ export default function ProfessionalGrowthBundlePage() {
                         alt={`${e.title} poster`}
                         fill
                         priority={i < 2}
-                        className="object-cover"
+                        className="object-contain"
                         sizes="(max-width: 1024px) 45vw, 250px"
                       />
                     )}
@@ -273,7 +273,7 @@ export default function ProfessionalGrowthBundlePage() {
                       src={e.image}
                       alt={`${e.title} poster`}
                       fill
-                      className="object-cover"
+                      className="object-contain"
                       sizes="(max-width: 768px) 100vw, 260px"
                     />
                   )}

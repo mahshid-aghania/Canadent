@@ -10,7 +10,7 @@ import { TAX_PERCENTAGE, TAX_SUFFIX, taxOn, totalWithTax } from "@/lib/tax";
 const pkg = practiceLeadershipBundle2027;
 const REGULAR = pkg.regularCAD ?? pkg.totalCAD;
 const SAVINGS = REGULAR - pkg.totalCAD;
-const OG_IMAGE = "/course-mindful-dental-leader-2027-v2.jpg";
+const OG_IMAGE = "/course-mindful-dental-leader-2027-v3.jpg";
 
 function money(n: number) {
   return n.toLocaleString("en-CA", { minimumFractionDigits: 0, maximumFractionDigits: 2 });

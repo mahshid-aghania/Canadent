@@ -10,7 +10,7 @@ import { TAX_PERCENTAGE, TAX_SUFFIX, taxOn, totalWithTax } from "@/lib/tax";
 const pkg = elevateBundle2027;
 const REGULAR = pkg.regularCAD ?? pkg.totalCAD;
 const SAVINGS = REGULAR - pkg.totalCAD;
-const OG_IMAGE = "/course-financial-masterclass-2027-v5.jpg";
+const OG_IMAGE = "/course-financial-masterclass-2027-v6.jpg";
 const CE_TOTAL = 11;
 
 /** How each event is presented in this bundle (the bundle covers in-person orthodontics). */

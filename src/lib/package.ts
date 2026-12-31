@@ -191,7 +191,7 @@ export const growthBundle2027: CoursePackage = {
       slug: "where-should-canadian-dentists-invest-2027",
       title: "Building a Stronger Dental Practice",
       instructor: "Wealth | Law | Tax · Multidisciplinary panel",
-      image: "/course-financial-masterclass-2027-v5.jpg",
+      image: "/course-financial-masterclass-2027-v6.jpg",
       summary:
         "Discover how business consulting, financial planning, insurance, taxation, and legal strategies work together to build a stronger and more financially sustainable dental practice. Benefit from multidisciplinary expertise, real-world case analysis, and practical insights into everyday business decisions.",
       allocationCAD: 99,
@@ -202,7 +202,7 @@ export const growthBundle2027: CoursePackage = {
       slug: "the-mindful-dental-leader",
       title: "The Mindful Dental Leader",
       instructor: "Dr. Mahrukh Khwaja",
-      image: "/course-mindful-dental-leader-2027-v2.jpg",
+      image: "/course-mindful-dental-leader-2027-v3.jpg",
       summary:
         "Discover evidence-based strategies to prevent burnout, manage professional stress, strengthen resilience, and create a healthier workplace culture. Learn how to protect your energy, your team, and your practice.",
       allocationCAD: 99,
@@ -224,7 +224,7 @@ export const growthBundle2027: CoursePackage = {
       slug: "first-scan-to-final-implant-placement",
       title: "Immediate Implant Placement in the Esthetic Zone",
       instructor: "Dr. Mehdi Adibrad · Hands-On Course",
-      image: "/course-implant-adibrad-june-2027-v3.jpg",
+      image: "/course-implant-adibrad-june-2027-v4.jpg",
       summary:
         "Take your implant dentistry skills to the next level through a full day of practical, hands-on training in immediate implant placement in the esthetic zone.",
       allocationCAD: 1351,
@@ -251,7 +251,7 @@ export const practiceLeadershipBundle2027: CoursePackage = {
       slug: "where-should-canadian-dentists-invest-2027",
       title: "Building a Stronger Dental Practice",
       instructor: "Wealth | Law | Tax · Multidisciplinary panel",
-      image: "/course-financial-masterclass-2027-v5.jpg",
+      image: "/course-financial-masterclass-2027-v6.jpg",
       summary:
         "Discover how business consulting, financial planning, insurance, taxation, and legal strategies work together to build a stronger and more financially sustainable dental practice. Benefit from multidisciplinary expertise, real-world case analysis, and practical insights into everyday business decisions.",
       allocationCAD: 80,
@@ -262,7 +262,7 @@ export const practiceLeadershipBundle2027: CoursePackage = {
       slug: "the-mindful-dental-leader",
       title: "The Mindful Dental Leader",
       instructor: "Dr. Mahrukh Khwaja",
-      image: "/course-mindful-dental-leader-2027-v2.jpg",
+      image: "/course-mindful-dental-leader-2027-v3.jpg",
       summary:
         "Discover evidence-based strategies to prevent burnout, manage professional stress, strengthen resilience, and create a healthier workplace culture. Learn how to protect your energy, your team, and your practice.",
       allocationCAD: 119,
@@ -290,7 +290,7 @@ export const elevateBundle2027: CoursePackage = {
       title: "Building a Stronger Dental Practice",
       instructor:
         "Fahimeh Sarvestani (Finance), Hesam Khasseh (Finance), Keivan Moghtaderizadeh (Business), Azadeh Zahiri (Accounting) & Vahid Yeganeh (Law)",
-      image: "/course-financial-masterclass-2027-v5.jpg",
+      image: "/course-financial-masterclass-2027-v6.jpg",
       summary:
         "Investment, tax planning, legal strategies and practice profitability for Canadian dentists.",
       allocationCAD: 88,
@@ -301,7 +301,7 @@ export const elevateBundle2027: CoursePackage = {
       slug: "the-mindful-dental-leader",
       title: "The Mindful Dental Leader",
       instructor: "Dr. Mahrukh Khwaja",
-      image: "/course-mindful-dental-leader-2027-v2.jpg",
+      image: "/course-mindful-dental-leader-2027-v3.jpg",
       summary: "Recognize burnout, manage stress and build a more resilient dental team.",
       allocationCAD: 132,
       href: "/courses/the-mindful-dental-leader",
